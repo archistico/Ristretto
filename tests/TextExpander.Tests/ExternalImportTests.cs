@@ -201,4 +201,25 @@ public sealed class ExternalImportTests
             try { Directory.Delete(root, true); } catch (IOException) { }
         }
     }
+
+    // GHSA-r5w3-c3gf-w53h: before YamlDotNet 18.1.2 these inputs could terminate the process.
+    [Theory]
+    [InlineData("? &a [*a]\n: x\nmatches: []\n")]
+    [InlineData("? &a {k: *a}\n: x\nmatches: []\n")]
+    [InlineData("matches:\n  - ? &a [*a]\n    : x\n")]
+    public async Task RecursiveYamlKeysAreRejectedWithoutTerminatingTheProcess(string yaml)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "ristretto-yaml-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            var store = new SqliteLibraryStore(Path.Combine(root, "library.db"));
+            await store.InitializeAsync();
+            var path = Path.Combine(root, "recursive.yml");
+            await File.WriteAllTextAsync(path, yaml);
+            await Assert.ThrowsAsync<DataIntegrityException>(() =>
+                new ExternalLibraryImportService(store).PreviewAsync(path));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
 }

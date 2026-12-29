@@ -26,7 +26,7 @@ Ristretto è un'applicazione desktop per conservare e riutilizzare testi frequen
 
 Gli snippet sono organizzati in gruppi e salvati localmente. Su Windows puoi inserirli nell'applicazione in cui stai scrivendo tramite una combinazione di tasti o scegliendoli dal picker.
 
-**Versione attuale: 3.9.0-alpha.20.29.** Il progetto è in sviluppo, realizzato in C#/.NET 10, Avalonia e SQLite. La prima piattaforma di utilizzo è Windows; le funzioni native per Linux e macOS sono pianificate.
+**Versione attuale: 3.9.0-alpha.20.32.** Il progetto è in sviluppo, realizzato in C#/.NET 10, Avalonia e SQLite. La prima piattaforma di utilizzo è Windows; le funzioni native per Linux e macOS sono pianificate.
 
 **L'espansione automatica mentre digiti un trigger, per esempio `;firma`, è ancora in sviluppo.** Oggi il richiamo avviene con un comando esplicito.
 
@@ -50,7 +50,7 @@ Aprilo con **Ctrl+Shift+Space**, cerca uno snippet e usa le frecce per seleziona
 
 Per inserire in un'altra applicazione, richiamalo mentre il cursore è già nel campo di destinazione. La combinazione del picker si cambia nelle impostazioni.
 
-L'inserimento usa gli appunti, che rimangono contenenti lo snippet. Il richiamo di base in **Blocco note Windows è stato confermato dall'utente**; altri editor e i casi avanzati sono ancora da qualificare. L'acquisizione tramite la nuova form Registra… deve ancora essere provata sul desktop. [Funzioni disponibili e verifiche](docs/CURRENT_STATE.md).
+L'inserimento usa gli appunti, che rimangono contenenti lo snippet. Il richiamo di base in **Blocco note Windows e Notepad++ è stato confermato dall'utente**; altri editor e i casi avanzati sono ancora da qualificare. L'acquisizione tramite la nuova form Registra… deve ancora essere provata sul desktop. [Funzioni disponibili e verifiche](docs/CURRENT_STATE.md).
 
 ## Installazione
 
@@ -108,7 +108,7 @@ dotnet run --project src/TextExpander.Desktop/TextExpander.Desktop.csproj -c Rel
 
 ## Stato e prossimi passi
 
-La Alpha 20.29 allinea la form Registra hotkey allo stile di libreria e picker: stessi font, controlli e spaziature compatti. Superati **870 xUnit, 32 Node, gate CI e 80 render offscreen**, anche da ZIP nuovo. [Risultati e perimetro delle verifiche](reports/ALPHA20_29_CHECKS.md).
+La Alpha 20.32 conserva il nuovo snippet che stai scrivendo quando crei o scegli un altro gruppo e applica subito lingua, tema e hotkey del picker dopo il ripristino di un backup. La 20.30 rende sicura la registrazione delle hotkey mentre la libreria si sta aggiornando, segnala subito le combinazioni già assegnate e corregge una vulnerabilità nella lettura dei file YAML. Superati **883 xUnit, 32 Node e gate CI**, anche da ZIP nuovo, e 21 casi nativi Windows. [Risultati e perimetro delle verifiche](reports/ALPHA20_32_CHECKS.md).
 
 I prossimi passi sono verificare sul desktop la form Registra…, completare i controlli di affidabilità del flusso manuale e qualificare la provenienza dell'input prima della prima espansione automatica.
 

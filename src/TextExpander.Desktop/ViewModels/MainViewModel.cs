@@ -41,9 +41,33 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _loadingEditor;
     private bool _isSaving;
     public bool IsReloading { get; private set; }
+
+    // Operations that reload the library and may replace the editor draft. UI thread only.
+    private int _libraryOperations;
+    private TaskCompletionSource? _libraryIdle;
+    public Task WhenLibraryIdleAsync() => _libraryOperations == 0 ? Task.CompletedTask
+        : (_libraryIdle ??= new(TaskCreationOptions.RunContinuationsAsynchronously)).Task;
+
+    private async Task<T> TrackAsync<T>(Func<Task<T>> operation)
+    {
+        _libraryOperations++;
+        try { return await operation(); }
+        finally
+        {
+            if (--_libraryOperations == 0)
+            {
+                _libraryIdle?.TrySetResult();
+                _libraryIdle = null;
+            }
+        }
+    }
+    private Task TrackAsync(Func<Task> operation) =>
+        TrackAsync(async () => { await operation(); return true; });
+
     public bool HasUnsavedChanges => !_loadingEditor &&
         (CurrentEditor() != _baseline ||
-         GroupEditName != (SelectedGroup?.Name ?? ""));
+         HasPendingGroupRename);
+    public bool HasPendingGroupRename => GroupEditName != (SelectedGroup?.Name ?? "");
     private EditorValues CurrentEditor() => new(EditorTitle, EditorTrigger, EditorContent,
         EditorDescription, EditorEnabled, EditorHotkey);
     private void DirtyChanged()
@@ -60,6 +84,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
     public event EventHandler<string>? ThemeModeChanged;
     public Func<LibrarySnapshot, Task>? RefreshSnippetHotkeysAsync { get; set; }
+    public Func<Task>? ApplyPickerHotkeyAsync { get; set; }
     private IReadOnlyDictionary<Guid, bool> _snippetHotkeyStates = new Dictionary<Guid, bool>();
 
     public void SetSnippetHotkeyStates(IReadOnlyDictionary<Guid, bool> states)
@@ -78,6 +103,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             try { key = SnippetHotkeyRules.Normalize(EditorHotkey); }
             catch (ArgumentException) { return Texts.PickerHotkeyInvalid; }
             if (key.Length == 0) return "";
+            if (IsHotkeyAssignedElsewhere(key)) return Texts.SnippetHotkeyConflict;
             if (SelectedSnippet?.Hotkey != key || SelectedSnippet.IsEnabled != EditorEnabled) return Texts.SnippetHotkeyPending;
             if (!OperatingSystem.IsWindows()) return Texts.PickerHotkeyUnsupported;
             if (!EditorEnabled || SelectedGroup?.IsEnabled != true) return Texts.SnippetHotkeyInactive;
@@ -85,6 +111,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 ? Texts.SnippetHotkeyActive : Texts.SnippetHotkeyUnavailable;
         }
     }
+
+    // Early feedback only: SQLite applies the same rule in the save transaction and remains authoritative.
+    private bool IsHotkeyAssignedElsewhere(string key) =>
+        (PickerHotkey.TryParse(_savedPickerHotkey, out var picker) && !picker.IsDisabled && picker.Canonical == key) ||
+        _snapshot.Snippets.Any(s => s.Id != SelectedSnippet?.Id && s.Hotkey == key);
 
     public ObservableCollection<SnippetGroup> Groups { get; } = [];
     public ObservableCollection<Snippet> FilteredSnippets { get; } = [];
@@ -224,6 +255,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string PreviewInput { get => _previewInput; set => Set(ref _previewInput, value); }
     private string _previewResult = "";
     public string PreviewResult { get => _previewResult; set => Set(ref _previewResult, value); }
+    private string _savedPickerHotkey = PickerHotkey.Default;
     private string _pickerHotkeyDraft = PickerHotkey.Default;
     public string PickerHotkeyDraft { get => _pickerHotkeyDraft; set => Set(ref _pickerHotkeyDraft, value); }
     private string _pickerHotkeyActive = "";
@@ -235,6 +267,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public async Task SavePickerHotkeyAsync(string canonical)
     {
         await _store.WriteSettingAsync("picker.hotkey", canonical);
+        _savedPickerHotkey = canonical;
+        Changed(nameof(SnippetHotkeyFeedback));
         PickerHotkeyDraft = canonical;
     }
 
@@ -256,19 +290,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         try
         {
             await _library.InitializeAsync();
-            var systemLanguage = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            _languageCode = Languages.Any(x => x.Code == systemLanguage) ? systemLanguage : "en";
-            _languageCode = await _store.ReadSettingAsync("language") ?? _languageCode;
-            if (!Languages.Any(x => x.Code == _languageCode)) _languageCode = "en";
-            Texts = UiStrings.ForLanguage(_languageCode);
-            Changed(nameof(EditorHeading));
-            Changed(nameof(EditorDisplayTitle));
-            SelectedLanguage = Languages.First(x => x.Code == _languageCode);
-            _themeMode = await _store.ReadSettingAsync("theme") ?? "System";
-            if (_themeMode is not ("System" or "Light" or "Dark")) _themeMode = "System";
-            RefreshThemeChoices();
-            ThemeModeChanged?.Invoke(this, _themeMode);
-            PickerHotkeyDraft = await _store.ReadSettingAsync("picker.hotkey") ?? PickerHotkey.Default;
+            await ApplyStoredSettingsAsync();
             await ReloadAsync();
             // All'avvio mostrare un elemento esistente invece di lasciare aperto
             // un editor vuoto quando la libreria contiene gia degli snippet.
@@ -279,6 +301,26 @@ public sealed class MainViewModel : INotifyPropertyChanged
             StatusMessage = Texts.StatusReady;
         }
         catch (Exception ex) { Report(ex); }
+    }
+
+    // Startup and restore: a backup replaces the settings together with the library.
+    private async Task ApplyStoredSettingsAsync()
+    {
+        var systemLanguage = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        _languageCode = Languages.Any(x => x.Code == systemLanguage) ? systemLanguage : "en";
+        _languageCode = await _store.ReadSettingAsync("language") ?? _languageCode;
+        if (!Languages.Any(x => x.Code == _languageCode)) _languageCode = "en";
+        Texts = UiStrings.ForLanguage(_languageCode);
+        Changed(nameof(EditorHeading));
+        Changed(nameof(EditorDisplayTitle));
+        Changed(nameof(SnippetHotkeyFeedback));
+        Changed(nameof(GroupToggleLabel));
+        SelectedLanguage = Languages.First(x => x.Code == _languageCode);
+        _themeMode = await _store.ReadSettingAsync("theme") ?? "System";
+        if (_themeMode is not ("System" or "Light" or "Dark")) _themeMode = "System";
+        RefreshThemeChoices();
+        ThemeModeChanged?.Invoke(this, _themeMode);
+        PickerHotkeyDraft = await _store.ReadSettingAsync("picker.hotkey") ?? PickerHotkey.Default;
     }
 
     public async Task ChangeLanguageAsync(string code)
@@ -327,6 +369,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         try
         {
             _snapshot = await _library.ReadAsync();
+            _savedPickerHotkey = await _store.ReadSettingAsync("picker.hotkey") ?? PickerHotkey.Default;
             Groups.Clear();
             foreach (var group in _snapshot.Groups) Groups.Add(group);
             var resolved = Groups.FirstOrDefault(x => x.Id == priorGroup) ?? Groups.FirstOrDefault();
@@ -374,7 +417,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         ResetBaseline();
     }
 
-    public async Task<bool> AddGroupAsync()
+    public Task<bool> AddGroupAsync() => TrackAsync(() => AddGroupCoreAsync());
+
+    private async Task<bool> AddGroupCoreAsync()
     {
         try
         {
@@ -388,7 +433,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         catch (Exception ex) { Report(ex); return false; }
     }
 
-    public async Task SaveAsync()
+    public Task SaveAsync() => TrackAsync(() => SaveCoreAsync());
+
+    private async Task SaveCoreAsync()
     {
         if (_isSaving) return;
         _isSaving = true;
@@ -413,7 +460,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         finally { _isSaving = false; }
     }
 
-    public async Task DeleteSelectedAsync()
+    public Task DeleteSelectedAsync() => TrackAsync(() => DeleteSelectedCoreAsync());
+
+    private async Task DeleteSelectedCoreAsync()
     {
         try
         {
@@ -426,7 +475,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         catch (Exception ex) { Report(ex); }
     }
 
-    public async Task UpdateGroupAsync(bool? enabled = null)
+    public Task UpdateGroupAsync(bool? enabled = null) => TrackAsync(() => UpdateGroupCoreAsync(enabled));
+
+    private async Task UpdateGroupCoreAsync(bool? enabled)
     {
         try
         {
@@ -441,7 +492,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         catch (Exception ex) { Report(ex); }
     }
 
-    public async Task<bool> DeleteGroupAsync()
+    public Task<bool> DeleteGroupAsync() => TrackAsync(() => DeleteGroupCoreAsync());
+
+    private async Task<bool> DeleteGroupCoreAsync()
     {
         try
         {
@@ -474,7 +527,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public Task ImportExternalAsync(ExternalImportPreview preview) =>
         ImportExternalAsync(preview, preview.Candidates.Select(x => x.Id).ToArray());
 
-    public async Task ImportExternalAsync(ExternalImportPreview preview, IReadOnlyCollection<Guid> selectedIds)
+    public Task ImportExternalAsync(ExternalImportPreview preview, IReadOnlyCollection<Guid> selectedIds) => TrackAsync(() => ImportExternalCoreAsync(preview, selectedIds));
+
+    private async Task ImportExternalCoreAsync(ExternalImportPreview preview, IReadOnlyCollection<Guid> selectedIds)
     {
         try
         {
@@ -488,7 +543,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     }
 
     // API v3.1 mantenuta per i test e per futuri usi del formato nativo.
-    public async Task ImportJsonAsync(string source)
+    public Task ImportJsonAsync(string source) => TrackAsync(() => ImportJsonCoreAsync(source));
+
+    private async Task ImportJsonCoreAsync(string source)
     {
         try
         {
@@ -529,13 +586,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
         catch (Exception ex) { Report(ex); }
     }
 
-    public async Task RestoreAsync(string sourcePath)
+    public Task RestoreAsync(string sourcePath) => TrackAsync(() => RestoreCoreAsync(sourcePath));
+
+    private async Task RestoreCoreAsync(string sourcePath)
     {
         try
         {
             await _backups.RestoreAsync(sourcePath);
             NewSnippet();
+            await ApplyStoredSettingsAsync();
             await ReloadAsync();
+            // After the reload: the restored picker chord may still belong to a replaced snippet.
+            if (ApplyPickerHotkeyAsync is not null) await ApplyPickerHotkeyAsync();
             StatusMessage = Texts.StatusRestored;
         }
         catch (Exception ex) { Report(ex); }

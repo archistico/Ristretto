@@ -349,4 +349,200 @@ public sealed class HotkeyCaptureWindowTests
         }
         finally { window.Close(); }
     }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task CaptureWaitsForPendingReloadAndStopsIfTheDraftWasReplaced(bool replaced)
+    {
+        using var fixture = new LibraryFixture();
+        var vm = await fixture.CreateViewModelAsync();
+        var window = new LibraryWindow { DataContext = vm };
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        window.Show();
+        try
+        {
+            await Until(() => window.FindControl<Button>("CaptureSnippetHotkeyButton")!.IsEnabled);
+            vm.RefreshSnippetHotkeysAsync = async _ =>
+            {
+                await release.Task;
+                if (replaced) vm.NewSnippet(); // Import, delete and restore also clear the editor.
+            };
+            var operation = vm.UpdateGroupAsync();
+            Click(window, window.FindControl<Button>("CaptureSnippetHotkeyButton")!);
+            Assert.False(window.IsEnabled);
+            Assert.Null(window.Dialog);
+            Assert.Equal(0, window.Pauses);
+            release.SetResult();
+            await operation;
+            if (replaced)
+            {
+                await Until(() => window.IsEnabled);
+                Assert.Null(window.Dialog);
+                Assert.Empty(vm.EditorHotkey);
+                Assert.Equal(0, window.Pauses);
+                return;
+            }
+            await Until(() => window.Dialog is not null);
+            Capture(window.Dialog!);
+            Click(window.Dialog!, Button(window.Dialog!, vm.Texts.HotkeyCaptureUse));
+            await Until(() => window.IsEnabled);
+            Assert.Equal("Ctrl+Alt+Shift+B", vm.EditorHotkey);
+        }
+        finally { release.TrySetResult(); window.Dialog?.Close(); window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public async Task DraftFeedbackShowsConflictsWithPickerAndOtherSnippetsBeforeSaving()
+    {
+        using var fixture = new LibraryFixture();
+        var vm = await fixture.CreateViewModelAsync();
+        await vm.InitializeAsync();
+        Assert.NotEqual(vm.Texts.SnippetHotkeyConflict, vm.SnippetHotkeyFeedback); // Its own chord.
+        vm.EditorHotkey = PickerHotkey.Default;
+        Assert.Equal(vm.Texts.SnippetHotkeyConflict, vm.SnippetHotkeyFeedback);
+        await vm.SavePickerHotkeyAsync("None");
+        Assert.Equal(vm.Texts.SnippetHotkeyPending, vm.SnippetHotkeyFeedback);
+        vm.NewSnippet();
+        vm.EditorHotkey = "alt+ctrl+f";
+        Assert.Equal(vm.Texts.SnippetHotkeyConflict, vm.SnippetHotkeyFeedback);
+        vm.EditorHotkey = "Ctrl+Alt+G";
+        Assert.Equal(vm.Texts.SnippetHotkeyPending, vm.SnippetHotkeyFeedback);
+    }
+
+    private static void AddGroup(MainWindow window, MainViewModel vm, string name)
+    {
+        vm.NewGroupName = name;
+        var content = window.GetVisualDescendants().OfType<Button>()
+            .Select(b => (b.Flyout as Flyout)?.Content).OfType<StackPanel>()
+            .Single(p => p.Children.OfType<Button>().Any(b => b.Classes.Contains("primary")));
+        content.Children.OfType<Button>().Single()
+            .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task CreatingAGroupKeepsTheNewSnippetDraftAndSavesItThere(bool hasOtherGroup)
+    {
+        using var fixture = new LibraryFixture();
+        await fixture.Store.InitializeAsync();
+        if (hasOtherGroup) await fixture.Store.CreateGroupAsync("Existing");
+        var vm = new MainViewModel(fixture.Store, fixture.Root);
+        var window = new LibraryWindow { DataContext = vm };
+        window.Show();
+        try
+        {
+            await Until(() => window.FindControl<Button>("CaptureSnippetHotkeyButton")!.IsEnabled);
+            vm.EditorTitle = "Draft";
+            vm.EditorTrigger = ";draft";
+            vm.EditorContent = "Caffè\n🧑🏽‍💻";
+            vm.EditorDescription = "Note";
+            vm.EditorHotkey = "Ctrl+Alt+G";
+            vm.EditorEnabled = false;
+            AddGroup(window, vm, "");
+            await vm.WhenLibraryIdleAsync(); // A rejected name must not lose the draft either.
+            Assert.Equal("Draft", vm.EditorTitle);
+            AddGroup(window, vm, "Created");
+            await Until(() => vm.SelectedGroup?.Name == "Created");
+            await vm.WhenLibraryIdleAsync();
+            Assert.Equal("Caffè\n🧑🏽‍💻", vm.EditorContent);
+            Assert.True(vm.HasUnsavedChanges);
+            await vm.SaveAsync();
+            var library = await fixture.Store.ReadAsync();
+            var saved = Assert.Single(library.Snippets);
+            Assert.Equal(library.Groups.Single(g => g.Name == "Created").Id, saved.GroupId);
+            Assert.Equal(("Draft", ";draft", "Caffè\n🧑🏽‍💻", "Note", "Ctrl+Alt+G", false),
+                (saved.Title, saved.Trigger, saved.Content, saved.Description, saved.Hotkey, saved.IsEnabled));
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public async Task CreatingAGroupStillAsksBeforeDiscardingEditsToAnExistingSnippet()
+    {
+        using var fixture = new LibraryFixture();
+        var vm = await fixture.CreateViewModelAsync();
+        var window = new LibraryWindow { DataContext = vm };
+        window.Show();
+        try
+        {
+            await Until(() => window.FindControl<Button>("CaptureSnippetHotkeyButton")!.IsEnabled);
+            vm.EditorTitle = "Edited";
+            AddGroup(window, vm, "Created");
+            await Until(() => window.OwnedWindows.Count == 1);
+            Click(window.OwnedWindows[0], Button(window.OwnedWindows[0], vm.Texts.Cancel));
+            await Until(() => window.OwnedWindows.Count == 0);
+            await vm.WhenLibraryIdleAsync();
+            Assert.Equal("Edited", vm.EditorTitle);
+            Assert.Single((await fixture.Store.ReadAsync()).Groups);
+        }
+        finally { foreach (var dialog in window.OwnedWindows.ToArray()) dialog.Close(); window.Close(); }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SelectingAnotherGroupMovesANewDraftButAsksForAnExistingSnippet(bool existing)
+    {
+        using var fixture = new LibraryFixture();
+        var vm = await fixture.CreateViewModelAsync();
+        var other = await fixture.Store.CreateGroupAsync("Other");
+        var window = new LibraryWindow { DataContext = vm };
+        window.Show();
+        try
+        {
+            await Until(() => window.FindControl<Button>("CaptureSnippetHotkeyButton")!.IsEnabled);
+            if (vm.SelectedGroup!.Id == other.Id) vm.SelectedGroup = vm.Groups.Single(g => g.Id != other.Id);
+            vm.SelectedSnippet = existing ? vm.FilteredSnippets.Single() : null;
+            vm.EditorTitle = "Draft";
+            vm.EditorTrigger = ";draft";
+            vm.EditorContent = "Text";
+            window.FindControl<ListBox>("GroupsList")!.SelectedItem = vm.Groups.Single(g => g.Id == other.Id);
+            if (existing)
+            {
+                await Until(() => window.OwnedWindows.Count == 1);
+                Click(window.OwnedWindows[0], Button(window.OwnedWindows[0], vm.Texts.Cancel));
+                await Until(() => window.OwnedWindows.Count == 0);
+                Assert.NotEqual(other.Id, vm.SelectedGroup!.Id);
+                Assert.Equal("Draft", vm.EditorTitle);
+                return;
+            }
+            await Until(() => vm.SelectedGroup?.Id == other.Id);
+            Assert.Empty(window.OwnedWindows);
+            await vm.SaveAsync();
+            var saved = (await fixture.Store.ReadAsync()).Snippets.Single(x => x.Title == "Draft");
+            Assert.Equal((other.Id, "Text"), (saved.GroupId, saved.Content));
+        }
+        finally { foreach (var dialog in window.OwnedWindows.ToArray()) dialog.Close(); window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public async Task RestoreAppliesBackupSettingsAndPickerHotkeyWithoutRestart()
+    {
+        using var fixture = new LibraryFixture();
+        var vm = await fixture.CreateViewModelAsync();
+        await vm.InitializeAsync();
+        await vm.ChangeLanguageAsync("fr");
+        await vm.ChangeThemeAsync("Dark");
+        await vm.SavePickerHotkeyAsync("Ctrl+Alt+P");
+        var backup = await fixture.Store.CreateBackupAsync(Path.Combine(fixture.Root, "backup.db"));
+        await vm.ChangeLanguageAsync("de");
+        await vm.ChangeThemeAsync("Light");
+        await vm.SavePickerHotkeyAsync("Ctrl+Alt+Q");
+        var calls = new List<string>();
+        vm.ThemeModeChanged += (_, mode) => calls.Add(mode);
+        vm.RefreshSnippetHotkeysAsync = _ => { calls.Add("snippets"); return Task.CompletedTask; };
+        vm.ApplyPickerHotkeyAsync = () => { calls.Add(vm.PickerHotkeyDraft); return Task.CompletedTask; };
+        await vm.RestoreAsync(backup);
+        Assert.Equal(new[] { "Dark", "snippets", "Ctrl+Alt+P" }, calls);
+        Assert.Equal(("fr", "Dark"), (vm.SelectedLanguage!.Code, vm.SelectedTheme!.Code));
+        Assert.Equal(UiStrings.ForLanguage("fr").StatusRestored, vm.StatusMessage);
+        Assert.Equal("fr", await fixture.Store.ReadSettingAsync("language"));
+        // A failed restore keeps the running settings and does not touch registrations.
+        calls.Clear();
+        await vm.RestoreAsync(Path.Combine(fixture.Root, "missing.db"));
+        Assert.Empty(calls);
+        Assert.Equal("fr", vm.SelectedLanguage.Code);
+    }
 }

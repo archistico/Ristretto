@@ -288,4 +288,30 @@ public sealed class HotkeyCaptureTests
         Assert.Equal(1, restores);
         Assert.False(coordinator.IsActive);
     }
+
+    [Fact]
+    public async Task CatalogReloadedDuringRestorationIsAppliedBeforeNotificationsResume()
+    {
+        var coordinator = new HotkeyCaptureCoordinator();
+        var latest = 1;
+        var applied = 0;
+        var history = new List<int>();
+        await coordinator.RunAsync(() => Task.CompletedTask, () => Task.CompletedTask,
+            () => Task.FromResult<string?>(null), () =>
+            {
+                Assert.True(coordinator.IsActive);
+                if (applied == latest) return null;
+                applied = latest;
+                history.Add(applied);
+                return Restore();
+            });
+        Assert.Equal(new[] { 1, 2 }, history);
+        Assert.False(coordinator.IsActive);
+
+        async Task Restore()
+        {
+            await Task.Yield();
+            latest = 2; // A save/import completes while the first catalog is being registered.
+        }
+    }
 }

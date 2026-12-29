@@ -1,8 +1,8 @@
-# Compilazione e verifiche — Ristretto Alpha 20.29
+# Compilazione e verifiche — Ristretto Alpha 20.32
 
 Per installare, aggiornare e recuperare i dati partire dalla [guida utente](INSTALLATION_AND_UPDATE.md). Questo documento descrive i controlli per lo sviluppo.
 
-**Baseline corrente:** 870 xUnit, 32 Node, 23 regressioni degli strumenti, 10 CLI e contratto .NET→Node; esiti CI e cartella nuova nel [rapporto 20.29](../reports/ALPHA20_29_CHECKS.md). Aggiunti 80 render offscreen. I 21 casi nativi rimangono evidenza della 20.28 e non sono stati rieseguiti per lo stile.
+**Baseline corrente:** 883 xUnit, 32 Node, 23 regressioni degli strumenti, 10 CLI e contratto .NET→Node; esiti CI e cartella nuova nel [rapporto 20.32](../reports/ALPHA20_32_CHECKS.md). I 21 casi nativi sono stati rieseguiti nella 20.32; gli 80 render restano evidenza della 20.29.
 
 ## Requisiti
 
@@ -37,12 +37,12 @@ dotnet test tests/TextExpander.Tests/TextExpander.Tests.csproj -c Release --filt
 dotnet test tests/TextExpander.Tests/TextExpander.Tests.csproj -c Release --filter FullyQualifiedName~HotkeyCaptureWindowTests
 ~~~
 
-Il secondo filtro apre i controlli reali su backend Avalonia headless: 22 casi, risorse del prodotto e database sintetico, senza finestre del sistema operativo, registrazioni native o profilo personale. Sono inclusi anche in CORE/CI. La dipendenza solo test `Avalonia.Headless.XUnit` deve restare alla stessa patch di Avalonia, attualmente 11.3.22. [Copertura e limiti](ALPHA20_27_CAPTURE_INTEGRATION.md).
+Il secondo filtro apre i controlli reali su backend Avalonia headless: 31 casi, risorse del prodotto e database sintetico, senza finestre del sistema operativo, registrazioni native o profilo personale. Sono inclusi anche in CORE/CI. La dipendenza solo test `Avalonia.Headless.XUnit` deve restare alla stessa patch di Avalonia, attualmente 11.3.22. [Copertura e limiti](ALPHA20_27_CAPTURE_INTEGRATION.md).
 
 Per avviare una libreria isolata, senza usare quella personale:
 
 ~~~powershell
-dotnet run --project src/TextExpander.Desktop/TextExpander.Desktop.csproj -c Release -- --data-dir "$env:LOCALAPPDATA\Ristretto-Qualifica-20-29"
+dotnet run --project src/TextExpander.Desktop/TextExpander.Desktop.csproj -c Release -- --data-dir "$env:LOCALAPPDATA\Ristretto-Qualifica-20-32"
 ~~~
 
 Per riutilizzare il profilo nelle versioni successive conservare lo stesso percorso assoluto. Un secondo profilo separa i dati, ma può entrare in conflitto sulle combinazioni globali.

@@ -1,6 +1,6 @@
-# Documentazione — Ristretto Alpha 20.29
+# Documentazione — Ristretto Alpha 20.32
 
-**Aggiornamento:** 15 novembre 2026. Versione dell'applicazione 3.9.0-alpha.20.29.
+**Aggiornamento:** 29 dicembre 2026. Versione dell'applicazione 3.9.0-alpha.20.32.
 
 ## Da dove iniziare
 
@@ -17,7 +17,13 @@
 
 La 20.28 aggiunge 21 casi con registrazioni native Windows e collisioni fra processi: [rapporto](../reports/ALPHA20_28_CHECKS.md). Il dialogo resta coperto da integrazione headless; l'orchestrazione completa sul desktop è ancora da qualificare. Il richiamo tramite hotkey è stato nuovamente confermato dall'utente.
 
-La 20.29 uniforma la form hotkey allo stile compatto di libreria/picker; include [anteprime aggiornate e metriche](ALPHA20_29_HOTKEY_STYLE.md) e 80 render offscreen. [Verifiche attuali](../reports/ALPHA20_29_CHECKS.md).
+La 20.32 fa seguire la bozza al gruppo scelto e applica le impostazioni di un backup ripristinato. [Verifiche attuali](../reports/ALPHA20_32_CHECKS.md).
+
+La 20.31 conserva la bozza quando si crea un gruppo. [Verifiche 20.31](../reports/ALPHA20_31_CHECKS.md).
+
+La 20.30 corregge [cattura durante i reload, conflitti nella bozza e import YAML](ALPHA20_30_CAPTURE_RELOAD.md). [Verifiche 20.30](../reports/ALPHA20_30_CHECKS.md).
+
+La 20.29 uniforma la form hotkey allo stile compatto di libreria/picker; include [anteprime aggiornate e metriche](ALPHA20_29_HOTKEY_STYLE.md) e 80 render offscreen. [Verifiche 20.29](../reports/ALPHA20_29_CHECKS.md).
 
 ## Uso, dati e interfaccia
 

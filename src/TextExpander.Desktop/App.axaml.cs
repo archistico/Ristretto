@@ -42,6 +42,7 @@ public partial class App : Avalonia.Application
             var store = new SqliteLibraryStore(profile.DatabasePath);
             _vm = new MainViewModel(store, profile.DataDirectory);
             _vm.RefreshSnippetHotkeysAsync = RefreshSnippetHotkeysAsync;
+            _vm.ApplyPickerHotkeyAsync = () => InitializePickerHotkeyAsync(_vm);
             _vm.ThemeModeChanged += (_, mode) => RequestedThemeVariant = mode switch
             {
                 "Light" => ThemeVariant.Light,

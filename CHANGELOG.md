@@ -1,3 +1,25 @@
+## 3.9.0-alpha.20.32 — Bozza e gruppo, ripristino delle impostazioni
+
+- Scegliere un altro gruppo mentre si scrive un nuovo snippet conserva la bozza e la sposta nel gruppo scelto, senza conferma. Resta la conferma per modifiche a uno snippet esistente o rinomine in sospeso.
+- Il ripristino di un backup applica subito lingua, tema e hotkey del picker salvati nel backup. Prima l'app usava i valori precedenti fino al riavvio e uno snippet con la vecchia combinazione del picker restava inattivo.
+- Se Windows rifiuta la hotkey del picker ripristinata, resta attiva la precedente e viene mostrato l'avviso.
+- Tre nuovi casi UI headless, **883 xUnit**. [Verifiche](reports/ALPHA20_32_CHECKS.md).
+
+## 3.9.0-alpha.20.31 — La bozza resta quando si crea un gruppo
+
+- Creare un gruppo con **+** mentre si scrive un nuovo snippet conserva titolo, trigger, testo, descrizione, hotkey e stato. La bozza passa al gruppo appena creato, senza richiesta di scartare le modifiche; anche un nome di gruppo rifiutato non la cancella.
+- Per modifiche a uno snippet già salvato o a una rinomina del gruppo in sospeso resta la richiesta di conferma.
+- Registrata la conferma dell'utente: snippet creato e inserito in Notepad++ tramite hotkey con la 20.30.
+- Tre nuovi casi UI headless, **880 xUnit**. [Verifiche](reports/ALPHA20_31_CHECKS.md).
+
+## 3.9.0-alpha.20.30 — Cattura hotkey durante i reload e sicurezza YAML
+
+- Registra… attende salvataggi, import, eliminazioni e ripristini già avviati. Se nel frattempo la bozza è stata sostituita, la form non si apre: la combinazione non può finire su un altro snippet.
+- Un reload completato mentre le hotkey vengono ripristinate è sempre applicato prima di riattivare le notifiche; prima poteva lasciare le hotkey inattive fino al reload successivo.
+- Combinazione già assegnata al picker o a un altro snippet segnalata subito sotto il campo, senza attendere Salva. SQLite resta il controllo definitivo.
+- **Sicurezza:** YamlDotNet aggiornato da 18.1.0 a 18.1.2 (GHSA-r5w3-c3gf-w53h): un file YAML con chiavi ricorsive poteva terminare l'app durante l'import.
+- Sette nuovi casi, **877 xUnit**; gate CI e 21 casi nativi passati. Desktop.App, tastiera fisica e DPI ancora da qualificare. [Dettagli](docs/ALPHA20_30_CAPTURE_RELOAD.md) · [verifiche](reports/ALPHA20_30_CHECKS.md).
+
 ## 3.9.0-alpha.20.29 — Stile uniforme della form hotkey
 
 - Registra hotkey usa la densità compatta di libreria e picker: testo/combinazione 13 DIP, titolo 16, indicazioni 11, pulsanti 32 e campo 34. Padding, raggi, colori e focus definiti negli stili condivisi.

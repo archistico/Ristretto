@@ -33,7 +33,7 @@ Riconoscimento di un documento YAML con `matches:`. Sono supportati per l'import
 
 Le definizioni `vars`, shell, script, form, funzioni dinamiche e placeholder `{{...}}` / `[[...]]` sono **solo testo**: nessuna shell, download, callback o accesso ad altri file. Non vengono seguiti `imports`, include, glob o riferimenti a risorse esterne. Regex-only, immagini, regole prive di trigger/contenuto e strutture non rappresentabili sono saltate **con avviso**; non vengono convertite in trigger fittizi. Sono segnalati i vincoli per applicazione e le opzioni di matching non rappresentate. Il contesto di origine va consultato nel file originale.
 
-Il parser è `YamlDotNet 18.1.0` (MIT, fonte NuGet: https://www.nuget.org/packages/YamlDotNet/18.1.0). Il formato YAML è complesso: per questa slice si applicano un limite del file (8 MiB), un limite sui match (10.000), controlli di profondità, numero nodi e cicli. Restano da validare i comportamenti su YAML ostile, tag/alias, file malformati e versioni future.
+Il parser è `YamlDotNet 18.1.2` (MIT, fonte NuGet: https://www.nuget.org/packages/YamlDotNet/18.1.2). Il formato YAML è complesso: per questa slice si applicano un limite del file (8 MiB), un limite sui match (10.000), controlli di profondità, numero nodi e cicli. Restano da validare i comportamenti su YAML ostile, tag/alias, file malformati e versioni future.
 
 Fonti locali fornite: `espanso-dev.zip`, documentazione e configurazioni nella directory `espanso-dev/espanso/src/config` e moduli engine.
 

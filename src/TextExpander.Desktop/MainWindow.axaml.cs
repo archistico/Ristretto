@@ -68,6 +68,11 @@ public partial class MainWindow : Window
         return ConfirmAsync(vm.Texts.DiscardChangesQuestion);
     }
 
+    // A new, still unsaved snippet moves to the chosen group. Only edits to an existing snippet
+    // or a pending group rename would be discarded by the change and need a confirmation.
+    private Task<bool> ConfirmGroupChangeAsync(MainViewModel vm, bool keepDraft) =>
+        keepDraft && !vm.HasPendingGroupRename ? Task.FromResult(true) : ConfirmPendingEditsAsync();
+
     private async void Group_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (DataContext is not MainViewModel vm || vm.IsReloading ||
@@ -82,9 +87,11 @@ public partial class MainWindow : Window
         try
         {
             SynchronizeSelection();
-            if (!await ConfirmPendingEditsAsync()) return;
+            // For a new snippet the list chooses its destination, so its draft follows the selection.
+            var keepDraft = vm.SelectedSnippet is null;
+            if (!await ConfirmGroupChangeAsync(vm, keepDraft)) return;
             vm.SelectedGroup = next;
-            vm.NewSnippet();
+            if (!keepDraft) vm.NewSnippet();
             SynchronizeSelection();
         }
         finally { _waitingForDecision = false; }
@@ -119,6 +126,11 @@ public partial class MainWindow : Window
         IsEnabled = false;
         try
         {
+            // An operation started before the window was disabled can still replace the editor.
+            // Wait for it: the captured chord must belong to the draft the user is looking at.
+            var requested = vm.SelectedSnippet?.Id;
+            await vm.WhenLibraryIdleAsync();
+            if (app?.IsExiting == true || (requested is not null && vm.SelectedSnippet?.Id != requested)) return;
             var result = await ShowSnippetHotkeyCaptureAsync(vm.Texts);
             if (result is not null && app?.IsExiting != true) vm.EditorHotkey = result;
         }
@@ -145,14 +157,12 @@ public partial class MainWindow : Window
 
     private async void AddGroup_Click(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is MainViewModel vm && await ConfirmPendingEditsAsync())
-        {
-            if (await vm.AddGroupAsync())
-            {
-                vm.NewSnippet();
-                SynchronizeSelection();
-            }
-        }
+        if (DataContext is not MainViewModel vm) return;
+        var keepDraft = vm.SelectedSnippet is null;
+        if (!await ConfirmGroupChangeAsync(vm, keepDraft)) return;
+        if (!await vm.AddGroupAsync()) return;
+        if (!keepDraft) vm.NewSnippet();
+        SynchronizeSelection();
     }
 
     private async void RenameGroup_Click(object? sender, RoutedEventArgs e)

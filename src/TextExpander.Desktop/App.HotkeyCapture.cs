@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Threading;
 using TextExpander.Application.Features.Hotkeys;
+using TextExpander.Core;
 using TextExpander.Desktop.Localization;
 using TextExpander.Infrastructure.Platform.Windows;
 
@@ -10,6 +11,7 @@ public partial class App
 {
     private readonly HotkeyCaptureCoordinator _hotkeyCapture = new();
     private long _pickerHotkeyGeneration;
+    private LibrarySnapshot? _restoredSnippetSnapshot;
 
     private WindowsPickerHotkeyService CreatePickerHotkeyService()
     {
@@ -27,12 +29,14 @@ public partial class App
     internal Task<string?> CaptureSnippetHotkeyAsync(Window owner, UiStrings texts)
     {
         if (IsExiting || _hotkeyCapture.IsActive) return Task.FromResult<string?>(null);
-        return _hotkeyCapture.RunAsync(PauseHotkeysForCaptureAsync, RestoreHotkeysAfterCaptureAsync,
-            () => IsExiting ? Task.FromResult<string?>(null) : new HotkeyCaptureWindow(texts).ShowDialog<string?>(owner));
+        return _hotkeyCapture.RunAsync(PauseHotkeysForCaptureAsync, RestorePickerHotkeyAfterCaptureAsync,
+            () => IsExiting ? Task.FromResult<string?>(null) : new HotkeyCaptureWindow(texts).ShowDialog<string?>(owner),
+            RestorePendingSnippetHotkeys);
     }
 
     private async Task PauseHotkeysForCaptureAsync()
     {
+        _restoredSnippetSnapshot = null;
         CancelSnippetInsertion();
         CancelPickerInsertion();
         ++_pickerHotkeyGeneration; // Invalidate notifications already queued by the previous worker.
@@ -59,7 +63,7 @@ public partial class App
         finally { _pickerHotkeyLock.Release(); }
     }
 
-    private async Task RestoreHotkeysAfterCaptureAsync()
+    private async Task RestorePickerHotkeyAfterCaptureAsync()
     {
         if (IsExiting || !OperatingSystem.IsWindows()) return;
         await _pickerHotkeyLock.WaitAsync();
@@ -83,14 +87,15 @@ public partial class App
             _vm?.SetPickerHotkeyState("", _vm.Texts.PickerHotkeyUnavailable);
         }
         finally { _pickerHotkeyLock.Release(); }
+    }
 
-        // A save/import already in flight may finish while the modal is opening/closing.
-        // Restore the latest snapshot and keep notifications suppressed until restoration completes.
-        while (!IsExiting && _snippetSnapshot is not null)
-        {
-            var snapshot = _snippetSnapshot;
-            await RefreshSnippetHotkeysCoreAsync(snapshot, restoringCapture: true);
-            if (ReferenceEquals(snapshot, _snippetSnapshot)) break;
-        }
+    // A reload may finish while the modal is opening/closing: the coordinator repeats this until
+    // the latest snapshot is applied, keeping notifications suppressed in the meantime.
+    private Task? RestorePendingSnippetHotkeys()
+    {
+        if (IsExiting || !OperatingSystem.IsWindows() || _snippetSnapshot is not { } snapshot ||
+            ReferenceEquals(snapshot, _restoredSnippetSnapshot)) return null;
+        _restoredSnippetSnapshot = snapshot;
+        return RefreshSnippetHotkeysCoreAsync(snapshot, restoringCapture: true);
     }
 }

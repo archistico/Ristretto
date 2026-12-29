@@ -1,6 +1,6 @@
 # Roadmap unica — Ristretto
 
-**Revisione:** 15 novembre 2026 · **Baseline funzionale:** 3.9.0-alpha.20.29.
+**Revisione:** 29 dicembre 2026 · **Baseline funzionale:** 3.9.0-alpha.20.32.
 
 **Obiettivo:** scrivere un trigger come `;firma` in un'applicazione compatibile e ottenere automaticamente lo snippet. Il picker e le hotkey manuali restano disponibili.
 
@@ -10,7 +10,7 @@ Questa è la fonte delle attività future. [Stato corrente](CURRENT_STATE.md) de
 
 | Area | Evidenza disponibile | Ancora aperto |
 | --- | --- | --- |
-| Build e controlli | Gate CI locale e da ZIP nuovo: 870 xUnit, 32 Node, 23 regressioni degli strumenti, 10 CLI e contratto .NET→Node passati | Audit dipendenze online e attestazione dell'esecuzione remota della CI |
+| Build e controlli | Gate CI locale e da ZIP nuovo: 883 xUnit, 32 Node, 23 regressioni degli strumenti, 10 CLI e contratto .NET→Node passati | Audit dipendenze online e attestazione dell'esecuzione remota della CI |
 | Libreria e dati | SQLite schema 2, migrazione da 1, backup e import/export verificati su dati sintetici | Recupero dopo interruzioni e aggiornamento completo osservato sul desktop |
 | Picker e hotkey per snippet | Flussi base in Blocco note e nuova conferma hotkey dopo la 20.27; 21 casi nativi con collisioni fra processi passati in 20.28 | Orchestrazione Desktop.App, appunti, focus, durata e altri editor |
 | Form Registra hotkey | 20.27: 22 casi UI headless e due di stato aggiuntivi; Shift+Tab e disposizione dei pulsanti corretti | Acquisizione e sospensione/ripristino reali sul desktop |
@@ -50,6 +50,12 @@ R5 può avanzare con esperimenti isolati mentre si qualifica R2. L'installer com
 ## 4. R2 — Libreria, picker e hotkey Windows
 
 **Priorità immediata:** R2.01 → R2.08 → R2.09. La prova positiva in Blocco note non chiude l'intera milestone.
+
+**Avanzamento 20.32:** la bozza di un nuovo snippet segue anche la selezione di un altro gruppo. Per R4.03, il ripristino di un backup applica subito lingua, tema e hotkey del picker senza riavvio; restano aperti gli altri casi di aggiornamento, corruzione e interruzione.
+
+**Avanzamento 20.31:** creare un gruppo conserva la bozza del nuovo snippet. L'utente ha confermato su Notepad++ la creazione di uno snippet e l'inserimento tramite hotkey con la 20.30; versioni, combinazione e testo non annotati, quindi le righe della matrice restano aperte.
+
+**Avanzamento 20.30:** la cattura attende le operazioni di libreria già avviate e non si apre se la bozza è stata sostituita; il catalogo ricaricato durante il ripristino viene applicato prima di riattivare le notifiche; conflitti con picker o altri snippet mostrati già nella bozza. Coperti da test di stato e UI headless, non da una prova di Desktop.App. R2.01/R2.08/R2.09 restano aperte. [Dettagli](ALPHA20_30_CAPTURE_RELOAD.md).
 
 **Richiesta visuale 20.29 completata:** form hotkey allineata allo stile compact di libreria e picker, con note condivise, istruzioni brevi e anteprime nei due temi. Verificate 80 configurazioni offscreen; la parte desktop/DPI di R2.06 resta aperta. [Metriche e immagini](ALPHA20_29_HOTKEY_STYLE.md).
 

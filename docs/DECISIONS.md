@@ -13,7 +13,7 @@ Le sezioni seguenti conservano le decisioni e le proposte storiche con i loro ID
 # Decisioni implementative v3.2
 
 - Importazioni esterne da Beeftext/Espanso: **non esecutive** e **disattivate**, con anteprima e conferma, finché il modello non supporterà fedelmente opzioni e variabili originarie.
-- Dipendenza esterna introdotta: `YamlDotNet 18.1.0` (MIT) nel solo progetto Application, per evitare un parser YAML artigianale. Il controllo licenze va ripetuto alla prima release.
+- Dipendenza esterna introdotta: `YamlDotNet 18.1.2` (MIT) nel solo progetto Application, per evitare un parser YAML artigianale. Il controllo licenze va ripetuto alla prima release.
 - Gli importatori non sostituiscono mai il database completo; l'unico backup resta SQLite.
 
 ---

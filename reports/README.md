@@ -1,4 +1,16 @@
-## Alpha 20.29 — ultimo rapporto funzionale
+## Alpha 20.32 — ultimo rapporto funzionale
+
+[Verifiche](ALPHA20_32_CHECKS.md) · [ricevute native](alpha20-32-native-hotkeys.json). 883 xUnit e 32 Node passati, tre nuovi casi su cambio gruppo e ripristino delle impostazioni.
+
+## Alpha 20.31 — rapporto precedente
+
+[Verifiche](ALPHA20_31_CHECKS.md) · [ricevute native](alpha20-31-native-hotkeys.json). 880 xUnit e 32 Node passati, tre nuovi casi sulla creazione di un gruppo con una bozza aperta.
+
+## Alpha 20.30 — rapporto precedente
+
+[Verifiche](ALPHA20_30_CHECKS.md) · [ricevute native](alpha20-30-native-hotkeys.json). 877 xUnit e 32 Node passati, sette nuovi casi; 21 casi nativi rieseguiti. Cattura durante i reload, conflitti nella bozza e aggiornamento YamlDotNet.
+
+## Alpha 20.29 — rapporto precedente
 
 [Verifiche](ALPHA20_29_CHECKS.md) · [JSON](ALPHA20_29_VALIDATION.json) · [render](alpha20-29-ui-review.json) · [log](alpha20-29-validation.log). Form hotkey armonizzata con libreria e picker; 80 anteprime offscreen in cinque lingue, due temi, due larghezze e quattro stati.
 

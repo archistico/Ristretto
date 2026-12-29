@@ -1,8 +1,10 @@
 # Piano di qualificazione Windows — picker e hotkey
 
-**Baseline da provare:** Alpha 20.29 · **Roadmap:** R2.01, R2.08, R2.09 e completamento R2.
+**Baseline da provare:** Alpha 20.32 · **Roadmap:** R2.01, R2.08, R2.09 e completamento R2.
 
 Questa è la matrice da eseguire, non un rapporto di prove già effettuate. Il richiamo base in Blocco note della 20.25 è confermato dall'utente; non viene trasferito automaticamente ai casi sotto. Tutti i nuovi casi iniziano come `NOT_RUN`.
+
+Con la 20.30 l'utente ha creato uno snippet e inserito il testo in **Notepad++** tramite hotkey. Mancano versioni, combinazione e testo usato: è una conferma del flusso base, non un PASS delle singole righe.
 
 Dopo la 20.27 l'utente ha nuovamente confermato «tramite hotkey funziona», senza i dettagli necessari per attribuire PASS alle righe. La [prova nativa 20.28](ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md) supera 21 casi su worker/coordinatore, con collisioni fra processi, rilascio e riacquisizione: copre parti dei prerequisiti di CAP-12 e REG-02/03/04/05. Non apre Desktop.App né prova gli interi passi UI della matrice; questi rimangono `NOT_RUN`.
 
@@ -15,7 +17,7 @@ La [form 20.29](ALPHA20_29_HOTKEY_STYLE.md) usa ora lo stile compact; 80 render 
 Annotare versione/hash di Ristretto, versione/build Windows, versione editor, layout tastiera, lingua, tema, DPI e data. Usare una cartella dati nuova e un documento di prova vuoto, con testo sintetico.
 
 ```powershell
-dotnet run --project src/TextExpander.Desktop/TextExpander.Desktop.csproj -c Release -- --data-dir "$env:LOCALAPPDATA\Ristretto-Qualifica-20-29"
+dotnet run --project src/TextExpander.Desktop/TextExpander.Desktop.csproj -c Release -- --data-dir "$env:LOCALAPPDATA\Ristretto-Qualifica-20-32"
 ```
 
 Preparare due gruppi e tre snippet con nomi distinti. Assegnare a uno un testo multilinea con accenti combinanti, emoji ZWJ, CJK e RTL. Scegliere combinazioni disponibili nella sessione; per i casi di collisione registrare chi le possiede. Prima delle prove desktop il gate CORE deve essere PASS.

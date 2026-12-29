@@ -1,16 +1,22 @@
-# Handoff — Ristretto Alpha 20.29
+# Handoff — Ristretto Alpha 20.32
 
-**15 novembre 2026.** Codice e documentazione aggiornati a 3.9.0-alpha.20.29.
+**29 dicembre 2026.** Codice e documentazione aggiornati a 3.9.0-alpha.20.32.
 
 ## Obiettivo e punto di ripresa
 
-La richiesta più recente è uniformare Registra hotkey al resto del software. **20.29:** classi compact/ristretto-dialog, testo/display 13 DIP, titolo 16, note 11 condivise con il campo hotkey della libreria, campo e pulsanti compatti, istruzioni brevi e spazio riservato allo stato. 80 render offscreen in cinque lingue/due temi/due larghezze/quattro stati; due immagini aggiornate incluse. Nessun nuovo test unitario per i valori di stile; il flusso usa i test esistenti. [Dettagli e anteprime](ALPHA20_29_HOTKEY_STYLE.md).
+**20.32:** `ConfirmGroupChangeAsync` applica la stessa regola alla selezione di un gruppo. `ApplyStoredSettingsAsync` è condiviso fra avvio e ripristino; dopo il reload `ApplyPickerHotkeyAsync` registra la hotkey del picker contenuta nel backup. Se Windows la rifiuta resta attiva la precedente, con avviso. [Verifiche](../reports/ALPHA20_32_CHECKS.md).
+
+**20.31:** richiesta dell'utente dopo la prova: senza gruppi, creare un gruppo con + faceva perdere lo snippet già digitato. `AddGroup_Click` ora conserva la bozza nuova e la assegna al gruppo creato; conferma mantenuta per modifiche a snippet esistenti o rinomine in sospeso. L'utente ha confermato creazione e inserimento via hotkey in Notepad++ con la 20.30. [Verifiche](../reports/ALPHA20_31_CHECKS.md).
+
+**20.30:** proseguito il flusso Desktop.App. `MainViewModel.WhenLibraryIdleAsync` attende le operazioni già avviate prima della cattura, che si annulla se lo snippet selezionato è cambiato; `HotkeyCaptureCoordinator` ripete il ripristino finché l'ultimo catalogo è applicato; conflitti mostrati nella bozza. YamlDotNet 18.1.2 per GHSA-r5w3-c3gf-w53h. [Dettagli](ALPHA20_30_CAPTURE_RELOAD.md) · [verifiche](../reports/ALPHA20_30_CHECKS.md).
+
+La richiesta precedente era uniformare Registra hotkey al resto del software. **20.29:** classi compact/ristretto-dialog, testo/display 13 DIP, titolo 16, note 11 condivise con il campo hotkey della libreria, campo e pulsanti compatti, istruzioni brevi e spazio riservato allo stato. 80 render offscreen in cinque lingue/due temi/due larghezze/quattro stati; due immagini aggiornate incluse. Nessun nuovo test unitario per i valori di stile; il flusso usa i test esistenti. [Dettagli e anteprime](ALPHA20_29_HOTKEY_STYLE.md).
 
 **Registra…** nella libreria acquisisce i tasti e mostra per esempio `ALT + CTRL + SHIFT + B`. La 20.27 prova il flusso con i controlli Avalonia reali su backend headless e SQLite sintetico: la conferma cambia la bozza, soltanto Salva persiste. Corretti perdita della combinazione con Shift+Tab e pulsanti fuori dal bordo in francese/tedesco. L'utente ha confermato che il richiamo via hotkey della 20.25 funziona in Blocco note Windows.
 
 La 20.28 aggiunge **21 casi nativi** con i worker/coordinatore del prodotto: collisioni fra processi, rilascio dopo Dispose/terminazione del figlio, catalogo e ripristino. L'utente ha nuovamente confermato «tramite hotkey funziona» dopo la 20.27, senza specificare editor/versione/combinazione. GUI e inserimento invariati.
 
-Il prossimo passo è **completare il flusso Desktop.App**: save/import o reload durante la cattura, notifiche in coda, conflitti mostrati nella UI, focus/tastiera fisica e DPI. R2.01 → R2.08 → R2.09 rimane aperto. Le ricevute dei worker non provano tutta l'orchestrazione dell'applicazione.
+Il prossimo passo è **provare il flusso nella vera Desktop.App** con la matrice Windows: reload e notifiche in coda con registrazioni reali, focus/tastiera fisica e DPI. R2.01 → R2.08 → R2.09 rimane aperto. Le ricevute dei worker non provano tutta l'orchestrazione dell'applicazione.
 
 La [roadmap](ROADMAP.md) è l'unico piano autorevole; include dipendenze e criteri di chiusura di R1–R8. [Stato corrente](CURRENT_STATE.md) e [rapporti](../reports/README.md) distinguono implementazione, esecuzione e conferme dell'utente.
 
