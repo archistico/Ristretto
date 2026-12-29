@@ -69,7 +69,7 @@ su Windows, usando prima un controllo sintetico e poi Notepad su file di prova.
 
 ## Evidenze
 
-Consulta [il report strutturato](../reports/ALPHA20_14_VALIDATION_STATUS.json).
+Consulta [il report strutturato](../../reports/ALPHA20_14_VALIDATION_STATUS.json).
 Le verifiche Python/Node/statiche possono essere eseguite qui. Compilazione
 .NET, nuovi xUnit e prove Windows restano **NOT_RUN** finché non vengono
 eseguiti sul sistema appropriato. GUI Preview 9, hotkey, schema SQLite e

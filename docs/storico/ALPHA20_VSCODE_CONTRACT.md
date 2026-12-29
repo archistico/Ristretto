@@ -10,7 +10,7 @@ Se il controllo fallisce, **nessun `TextEditor.edit` viene invocato**. Questo no
 
 ## Contratto export reale .NET → Node
 
-Il comando [`scripts/validate-export-contract.cmd`](../scripts/validate-export-contract.cmd) (oppure [`validate-export-contract.sh`](../scripts/validate-export-contract.sh)) richiede .NET 10 SDK e Node.js 22. Esegue il test xUnit [`VscodeExportContractTests`](../tests/TextExpander.Tests/VscodeExportContractTests.cs) che crea una libreria SQLite temporanea **senza dati personali** e usa il **servizio di produzione** `PortableLibraryService.ExportAsync`. Il JSON temporaneo viene successivamente controllato dal parser/engine dell'estensione tramite [`verify-dotnet-export.js`](../tools/ristretto-vscode-extension/cli/verify-dotnet-export.js).
+Il comando [`scripts/validate-export-contract.cmd`](../../scripts/validate-export-contract.cmd) (oppure [`validate-export-contract.sh`](../../scripts/validate-export-contract.sh)) richiede .NET 10 SDK e Node.js 22. Esegue il test xUnit [`VscodeExportContractTests`](../../tests/TextExpander.Tests/VscodeExportContractTests.cs) che crea una libreria SQLite temporanea **senza dati personali** e usa il **servizio di produzione** `PortableLibraryService.ExportAsync`. Il JSON temporaneo viene successivamente controllato dal parser/engine dell'estensione tramite [`verify-dotnet-export.js`](../../tools/ristretto-vscode-extension/cli/verify-dotnet-export.js).
 
 Casi previsti: versione/formato, GUID e metadati, gruppi/snippet abilitati, contenuti NFC/NFD, emoji ZWJ, testi lunghi (esclusi dall'adapter e non troncati), confine di parola. Test separati Node controllano anche cambi di editor, focus, selezione e versione del documento durante le operazioni asincrone.
 

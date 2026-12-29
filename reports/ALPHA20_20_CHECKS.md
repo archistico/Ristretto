@@ -31,4 +31,4 @@ Da PowerShell, nella cartella contenente `Ristretto.sln`:
 
 Il terzo comando richiede una sessione desktop Windows interattiva. Non sono necessarie prove con documenti personali.
 
-Per la motivazione tecnica e le limitazioni leggere [il rapporto R5](../docs/ALPHA20_20_OWNED_INPUT_BRIDGE.md).
+Per la motivazione tecnica e le limitazioni leggere [il rapporto R5](../docs/storico/ALPHA20_20_OWNED_INPUT_BRIDGE.md).

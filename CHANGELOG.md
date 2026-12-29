@@ -1,3 +1,10 @@
+## Revisione documentale — 29 dicembre 2026
+
+- README, stato, handoff, indice e guida GUI ripuliti da ripetizioni e informazioni superate; ogni informazione ha un solo documento di riferimento.
+- 55 note di singole Alpha e il changelog precedente spostati in [docs/storico](docs/storico/README.md), con indice e collegamenti aggiornati.
+- Immagini di libreria e picker rigenerate dalla 20.32. Registrato un difetto emerso dai render: etichette sovrapposte nell'editor alla dimensione minima.
+- Codice dell'applicazione e versione invariati; aggiornato solo un percorso nei controlli di DevTools. [Rapporto](reports/DOCS_REVIEW_2026_12_29.md).
+
 ## 3.9.0-alpha.20.32 — Bozza e gruppo, ripristino delle impostazioni
 
 - Scegliere un altro gruppo mentre si scrive un nuovo snippet conserva la bozza e la sposta nel gruppo scelto, senza conferma. Resta la conferma per modifiche a uno snippet esistente o rinomine in sospeso.
@@ -18,13 +25,13 @@
 - Un reload completato mentre le hotkey vengono ripristinate è sempre applicato prima di riattivare le notifiche; prima poteva lasciare le hotkey inattive fino al reload successivo.
 - Combinazione già assegnata al picker o a un altro snippet segnalata subito sotto il campo, senza attendere Salva. SQLite resta il controllo definitivo.
 - **Sicurezza:** YamlDotNet aggiornato da 18.1.0 a 18.1.2 (GHSA-r5w3-c3gf-w53h): un file YAML con chiavi ricorsive poteva terminare l'app durante l'import.
-- Sette nuovi casi, **877 xUnit**; gate CI e 21 casi nativi passati. Desktop.App, tastiera fisica e DPI ancora da qualificare. [Dettagli](docs/ALPHA20_30_CAPTURE_RELOAD.md) · [verifiche](reports/ALPHA20_30_CHECKS.md).
+- Sette nuovi casi, **877 xUnit**; gate CI e 21 casi nativi passati. Desktop.App, tastiera fisica e DPI ancora da qualificare. [Dettagli](docs/storico/ALPHA20_30_CAPTURE_RELOAD.md) · [verifiche](reports/ALPHA20_30_CHECKS.md).
 
 ## 3.9.0-alpha.20.29 — Stile uniforme della form hotkey
 
 - Registra hotkey usa la densità compatta di libreria e picker: testo/combinazione 13 DIP, titolo 16, indicazioni 11, pulsanti 32 e campo 34. Padding, raggi, colori e focus definiti negli stili condivisi.
 - Istruzioni più brevi in cinque lingue, nessuna ripetizione iniziale e spazio riservato al feedback. Azioni adattabili anche alla larghezza minima.
-- Nuova modalità UiReview `--hotkey-only`: 80 render offscreen di temi, lingue, larghezze e stati, senza finestre native o registrazioni. [Anteprime](docs/ALPHA20_29_HOTKEY_STYLE.md) · [verifiche](reports/ALPHA20_29_CHECKS.md).
+- Nuova modalità UiReview `--hotkey-only`: 80 render offscreen di temi, lingue, larghezze e stati, senza finestre native o registrazioni. [Anteprime](docs/storico/ALPHA20_29_HOTKEY_STYLE.md) · [verifiche](reports/ALPHA20_29_CHECKS.md).
 - 870 xUnit, 32 Node e gate CI passati anche da ZIP nuovo; 80 render ripetuti nell'estrazione e anteprime incluse identiche a quelle rigenerate.
 
 ## 3.9.0-alpha.20.28 — Verifica delle registrazioni Windows
@@ -32,7 +39,7 @@
 - Nuovo laboratorio e comando `validate-snippet-hotkeys.cmd`: 21 casi con i worker del prodotto e registrazioni Windows reali, senza inviare input o usare appunti/profili personali.
 - Verificati conflitti fra processi, rilascio dopo uscita/terminazione del figlio, disabilitazione/rimozione/cambio delle assegnazioni, preparazione/annullamento del picker e coordinatore di cattura con ripristino.
 - Rapporto JSON per caso, timeout e rifiuto di sovrascrivere evidenze precedenti. Nuova prova inclusa in FULL e `validate-native.cmd`; CORE/CI mantengono il perimetro senza registrazioni.
-- Registrata la nuova conferma utente del richiamo tramite hotkey dopo la 20.27. GUI, picker, inserimento e dati invariati. [Dettagli](docs/ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md) · [verifiche](reports/ALPHA20_28_CHECKS.md).
+- Registrata la nuova conferma utente del richiamo tramite hotkey dopo la 20.27. GUI, picker, inserimento e dati invariati. [Dettagli](docs/storico/ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md) · [verifiche](reports/ALPHA20_28_CHECKS.md).
 - 870 xUnit, 32 Node, gate CI e 21/21 casi nativi passati anche da ZIP nuovo; FULL non eseguito, orchestrazione Desktop.App ancora da qualificare.
 
 ## 3.9.0-alpha.20.27 — Integrazione UI della cattura hotkey
@@ -40,14 +47,14 @@
 - Corretta la perdita della combinazione acquisita durante Shift+Tab. Tab e Shift+Tab conservano l'ultima combinazione completa; un nuovo tentativo non valido o il reset del focus la invalidano.
 - Azioni del dialogo su più righe quando manca spazio: eliminato il superamento del bordo osservato nelle traduzioni francese e tedesca.
 - 24 nuovi casi: 22 con i controlli Avalonia reali su backend headless e due di stato. Provati navigazione, conferma/annullamento/rimozione, libreria e salvataggio SQLite; disposizione in cinque lingue, due temi e due larghezze.
-- **870 xUnit, 32 Node e GATE CI passati.** Dipendenza headless solo nei test, allineata ad Avalonia 11.3.22. Tastiera fisica, DPI e registrazioni native ancora da qualificare. [Dettagli](docs/ALPHA20_27_CAPTURE_INTEGRATION.md) · [rapporto](reports/ALPHA20_27_CHECKS.md).
+- **870 xUnit, 32 Node e GATE CI passati.** Dipendenza headless solo nei test, allineata ad Avalonia 11.3.22. Tastiera fisica, DPI e registrazioni native ancora da qualificare. [Dettagli](docs/storico/ALPHA20_27_CAPTURE_INTEGRATION.md) · [rapporto](reports/ALPHA20_27_CHECKS.md).
 
 ## 3.9.0-alpha.20.26 — Acquisizione visuale delle hotkey
 
 - Pulsante Registra… nell'editor dello snippet e form con visualizzazione dei tasti premuti, per esempio `ALT + CTRL + SHIFT + B`. Conferma dopo il rilascio, annullamento senza modifica e rimozione della bozza della hotkey.
 - Sospensione temporanea dei worker di Ristretto e ripristino delle registrazioni senza scrivere impostazioni temporanee. Notifiche obsolete invalidate; nessun inserimento o picker durante l'acquisizione.
 - 26 nuove regressioni: **846 xUnit passati**, inclusi i casi di coerenza fra display e combinazione confermata. Testi in cinque lingue, schema/JSON invariati.
-- Registrata la conferma utente del richiamo tramite hotkey in Blocco note della 20.25; nuova form ancora da qualificare sul desktop. [Dettagli](docs/ALPHA20_26_HOTKEY_CAPTURE.md).
+- Registrata la conferma utente del richiamo tramite hotkey in Blocco note della 20.25; nuova form ancora da qualificare sul desktop. [Dettagli](docs/storico/ALPHA20_26_HOTKEY_CAPTURE.md).
 
 ### Revisione documentale — 15 novembre 2026
 
@@ -63,7 +70,7 @@
 - Hotkey facoltativa nell'editor di ogni snippet, registrata su Windows per l'inserimento diretto senza picker; conflitti locali rifiutati e disponibilità Windows mostrata nel campo.
 - Registrazioni aggiornate con il catalogo; snippet/gruppi disabilitati esclusi, richieste obsolete annullate. Attesa limitata per il rilascio dei tasti, controllo di focus/appunti, nessuna riattivazione di finestre e nessun retry.
 - Schema SQLite 2 con migrazione da 1, backup legacy migrati solo nello staging, campo JSON v1 facoltativo `hotkey`. Hash del gate esteso anche a XAML e traduzioni.
-- 41 nuovi casi, **820 xUnit passati**; verifiche desktop delle nuove hotkey ancora aperte. [Dettagli](docs/ALPHA20_25_SNIPPET_HOTKEYS.md).
+- 41 nuovi casi, **820 xUnit passati**; verifiche desktop delle nuove hotkey ancora aperte. [Dettagli](docs/storico/ALPHA20_25_SNIPPET_HOTKEYS.md).
 
 ## 3.9.0-alpha.20.24 — Anteprima dei trigger Unicode su WinEvent (R5)
 

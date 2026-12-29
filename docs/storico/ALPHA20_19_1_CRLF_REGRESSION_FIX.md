@@ -19,7 +19,7 @@ La condizione è stata riprodotta su Linux creando una fixture con byte CRLF: lo
 
 ## Risultati, limiti ed evidenze
 
-Risultati della consegna nel file [report JSON](../reports/ALPHA20_19_1_VALIDATION_STATUS.json). I test Python/Node e gli audit disponibili sono stati eseguiti in ambiente Linux; compilazione .NET e test Windows interattivi sono segnati `NOT_RUN`. La prova utente precedente di inserimento Unicode in Notepad tramite picker rimane valida come evidenza separata, ma non certifica la build di questa hotfix.
+Risultati della consegna nel file [report JSON](../../reports/ALPHA20_19_1_VALIDATION_STATUS.json). I test Python/Node e gli audit disponibili sono stati eseguiti in ambiente Linux; compilazione .NET e test Windows interattivi sono segnati `NOT_RUN`. La prova utente precedente di inserimento Unicode in Notepad tramite picker rimane valida come evidenza separata, ma non certifica la build di questa hotfix.
 
 ## Come verificare su Windows
 

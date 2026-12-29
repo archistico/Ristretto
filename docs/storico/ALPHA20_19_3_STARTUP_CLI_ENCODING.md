@@ -18,7 +18,7 @@ Rendiamo riproducibile il gate `CORE` senza confondere i messaggi diagnostici de
 
 ## Verifiche e limiti
 
-Gli esiti della nuova versione sono in [rapporto strutturato](../reports/ALPHA20_19_3_VALIDATION_STATUS.json). Non dedurre la compilazione .NET della nuova Alpha dai risultati della precedente. Nessun file C# e nessuna impostazione del picker o di SQLite è stata cambiata.
+Gli esiti della nuova versione sono in [rapporto strutturato](../../reports/ALPHA20_19_3_VALIDATION_STATUS.json). Non dedurre la compilazione .NET della nuova Alpha dai risultati della precedente. Nessun file C# e nessuna impostazione del picker o di SQLite è stata cambiata.
 
 ## Come verificare su Windows (passi in italiano)
 

@@ -1,13 +1,12 @@
 # Anteprime dell'interfaccia
 
-## Form hotkey — Alpha 20.29
+| Cartella | Contenuto | Versione |
+| --- | --- | --- |
+| [current](current/) | 32 PNG di libreria, picker e controlli, con [registro](current/review.json) | Alpha 20.32 |
+| [hotkey-capture-20-29](hotkey-capture-20-29/) | Form Registra hotkey: [chiaro](hotkey-capture-20-29/light-it.png) e [scuro](hotkey-capture-20-29/dark-it.png) | Alpha 20.29; form invariata nella 20.32 |
 
-[Tema chiaro](hotkey-capture-20-29/light-it.png) · [tema scuro](hotkey-capture-20-29/dark-it.png). Render aggiornati dei controlli reali con Avalonia/Skia offscreen, font del prodotto e dati sintetici; nessuna finestra nativa o prova manuale. Il comando `UiReview --output <cartella-nuova> --hotkey-only` verifica 80 configurazioni. [Metriche, comando completo e limiti](../docs/ALPHA20_29_HOTKEY_STYLE.md).
+Sono render Avalonia/Skia dei controlli reali a 96 DPI, con dati sintetici in memoria: cinque lingue, due temi, dimensioni minime in italiano e tedesco, picker vuoto e stati dei controlli. Non sono screenshot del desktop né prove di tastiera o DPI.
 
-## Anteprime storiche — GUI Preview 9
+Nel picker **Inserisci** è disabilitato perché durante il render non c'è un'applicazione di destinazione. I render minimi della libreria mostrano una [sovrapposizione nota](../docs/CURRENT_STATE.md#problemi-noti).
 
-La cartella [current](current/) conserva il set di riferimento della **GUI Preview 9, Alpha 7**: **32 PNG** e il [registro dei render](current/review.json). Il nome della cartella è mantenuto per i collegamenti esistenti; le immagini precedono Inserisci, le hotkey per snippet e Registra… della versione attuale.
-
-Sono render Avalonia/Skia degli XAML di quella baseline a 96 DPI, prodotti con dati sintetici in memoria. Coprono main/picker in cinque lingue, due temi, minimi IT/DE, picker vuoto e stati dei controlli. Non sono screenshot del desktop né prove manuali di tastiera o DPI. La nuova acquisizione è pianificata in R2.06 della [roadmap](../docs/ROADMAP.md).
-
-Vecchi screenshot, concept HTML e iterazioni di revisione sono stati rimossi dal progetto corrente e spostati in `.local-cache/cleanup-recovery`, esclusa dalla distribuzione. La cronologia è nel [changelog](../docs/CHANGELOG.md); comportamento, generazione e limiti nella [guida GUI](../docs/GUI.md). I nuovi render di lavoro vanno in `.local-cache`.
+[Come rigenerarle](../docs/GUI.md#riprodurre-una-revisione). Per la sola form aggiungere `--hotkey-only`: produce 80 PNG senza aprire finestre. Usare sempre una cartella nuova in `.local-cache`. Le immagini della Preview 9, Alpha 7, restano nella cronologia Git.

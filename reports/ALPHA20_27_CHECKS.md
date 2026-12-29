@@ -19,4 +19,4 @@ Audit vulnerabilità online, host VS Code, DPI/desktop e input nativo restano **
 
 L'archivio completo contiene **504 file**, incluso il manifest. Rapporti e documentazione sono stati completati dopo il rebuild e l'archivio rigenerato con verifica di tutti gli hash; i sorgenti compilati rimangono invariati. Nessun pacchetto NuGet/cache o output di compilazione è incluso.
 
-[Esiti strutturati e hash](ALPHA20_27_VALIDATION.json) · [log](alpha20-27-validation.log) · [correzioni e perimetro dei test](../docs/ALPHA20_27_CAPTURE_INTEGRATION.md).
+[Esiti strutturati e hash](ALPHA20_27_VALIDATION.json) · [log](alpha20-27-validation.log) · [correzioni e perimetro dei test](../docs/storico/ALPHA20_27_CAPTURE_INTEGRATION.md).

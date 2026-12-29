@@ -30,7 +30,7 @@ Per la prova **manuale** (non avviata dalla CI):
 scripts\validate-picker-desktop.cmd
 ```
 
-Creare lo snippet di fixture in un profilo SQLite **sintetico**; attivare il campo del processo figlio, aprire il picker con hotkey, scegliere **Inserisci**, poi tornare alla console e dare Invio. Il laboratorio riporta esclusivamente lo stato. Non registra il testo ricevuto. Consultare anche la [matrice R2](R2_PICKER_WINDOWS_ACCEPTANCE.md) per le condizioni di prova.
+Creare lo snippet di fixture in un profilo SQLite **sintetico**; attivare il campo del processo figlio, aprire il picker con hotkey, scegliere **Inserisci**, poi tornare alla console e dare Invio. Il laboratorio riporta esclusivamente lo stato. Non registra il testo ricevuto. Consultare anche la [matrice R2](../R2_PICKER_WINDOWS_ACCEPTANCE.md) per le condizioni di prova.
 
 ## Cosa non dimostra
 
@@ -41,8 +41,8 @@ Creare lo snippet di fixture in un profilo SQLite **sintetico**; attivare il cam
 
 ## Stato delle verifiche
 
-Eseguiti qui: **27/27 test Python**, **32/32 test Node** e controlli statici di progetti, XAML, cinque localizzazioni, DDL SQLite e link Markdown. La tabella di evidenza leggibile automaticamente è in [`reports/ALPHA20_11_VALIDATION_STATUS.json`](../reports/ALPHA20_11_VALIDATION_STATUS.json). **Build .NET, nuovi xUnit e prova manuale su desktop Windows non sono stati eseguiti qui**. I 588 xUnit storici dell'Alpha 20.5 e i 31 scenari nativi precedenti non sono risultati della 20.11.
+Eseguiti qui: **27/27 test Python**, **32/32 test Node** e controlli statici di progetti, XAML, cinque localizzazioni, DDL SQLite e link Markdown. La tabella di evidenza leggibile automaticamente è in [`reports/ALPHA20_11_VALIDATION_STATUS.json`](../../reports/ALPHA20_11_VALIDATION_STATUS.json). **Build .NET, nuovi xUnit e prova manuale su desktop Windows non sono stati eseguiti qui**. I 588 xUnit storici dell'Alpha 20.5 e i 31 scenari nativi precedenti non sono risultati della 20.11.
 
 ## Prossimo lavoro
 
-Qualificare realmente il picker nel proprio controllo su Windows e poi in Notepad con la [matrice R2](R2_PICKER_WINDOWS_ACCEPTANCE.md), distinguendo `SubmittedUnverified` da testo effettivamente osservato. Continuare la gestione negativa di focus e clipboard, senza retry dopo esito incerto.
+Qualificare realmente il picker nel proprio controllo su Windows e poi in Notepad con la [matrice R2](../R2_PICKER_WINDOWS_ACCEPTANCE.md), distinguendo `SubmittedUnverified` da testo effettivamente osservato. Continuare la gestione negativa di focus e clipboard, senza retry dopo esito incerto.

@@ -1,4 +1,4 @@
-**Changelog corrente:** [versioni attuali e revisioni documentali](../CHANGELOG.md). Questa pagina conserva lo storico precedente.
+**Changelog corrente:** [versioni attuali e revisioni documentali](../../CHANGELOG.md). Questa pagina conserva lo storico precedente.
 
 ## 3.9.0-alpha.20.19.3 — 15 novembre 2026
 
@@ -386,8 +386,8 @@
 - Spostate le 32 anteprime definitive e il registro originale in `design/current/`; vecchi screenshot, concept e render intermedi rimossi dall'albero attivo.
 - Conservati l'ultima validazione alpha.7, le misure originali del benchmark e il risultato del laboratorio simulato. Rapporti duplicati e audit di preview superate esclusi dal progetto corrente; storia e motivazioni utili conservate nel changelog e nelle specifiche.
 - Il controllo automatico ha bloccato la cancellazione definitiva. I 178 file superati sono quindi conservati in `.local-cache/cleanup-recovery`, esclusa dal pacchetto, con spostamenti reversibili. Nessuna nuova versione dell'app né nuova esecuzione delle prove funzionali.
-- [Guida GUI](GUI.md), [materiali correnti](../design/README.md), [rapporti conservati](../reports/README.md).
-- [Verifica del riordino](../reports/CLEANUP_VALIDATION.json): hash di sorgenti, anteprime ed evidenze invariati; collegamenti locali, XML/JSON, token di palette e gate dei sorgenti controllati. Script Python non eseguiti per assenza di un interprete utilizzabile.
+- [Guida GUI](../GUI.md), [materiali correnti](../../design/README.md), [rapporti conservati](../../reports/README.md).
+- [Verifica del riordino](../../reports/CLEANUP_VALIDATION.json): hash di sorgenti, anteprime ed evidenze invariati; collegamenti locali, XML/JSON, token di palette e gate dei sorgenti controllati. Script Python non eseguiti per assenza di un interprete utilizzabile.
 
 ## 3.9.0-alpha.7 — 13 novembre 2026 (sostituzione nativa nel proprio EDIT Win32)
 
@@ -396,7 +396,7 @@
 - `--replacement-test [--report <nuovo-file>]`: **21/21 scenari nativi passati**, inclusi caret a 65.536, cambi di revisione/identità/readonly/password, cancellazione, thread errato, replay, ricevuta persa ed eccezione dopo effetto. Report senza payload e con hash dell'eseguibile.
 - `--replacement-demo`: demo disponibile per digitare `;firma` + spazio nel solo campo proprio; input umano non verificato in questa sessione. IME disabilitato soltanto nel thread CLI di prova, non qualificato in generale.
 - **180/180 xUnit passati**, build Release solution e quattro tool senza errori/avvisi. GUI Preview 9, dati e logica applicativa invariati; l'interfaccia aggiorna soltanto il commento descrittivo dei backend disponibili.
-- Non sono qualificati SendInput o editor arbitrari. [Scope, fonti e limiti](F2B_WINDOWS_OWNED_EDIT.md).
+- Non sono qualificati SendInput o editor arbitrari. [Scope, fonti e limiti](../F2B_WINDOWS_OWNED_EDIT.md).
 
 ## 3.9.0-alpha.6 — 13 novembre 2026 (GUI Preview 9 — tema e stile)
 
@@ -404,7 +404,7 @@
 - Corretto il segnaposto poco leggibile in tema scuro con focus e allineati gli stati disabilitati del template Fluent. Colori di focus condivisi e barra di stato contenuta nella larghezza disponibile.
 - Aggiunto `Ristretto.UiReview` senza nuove dipendenze: carica XAML reali con store sintetico in memoria; prodotti 32 render chiaro/scuro, cinque lingue, minimi IT/DE, picker vuoto e tavole controlli. Bounds delle azioni applicative verificati. Render a 96 DPI, non test manuali completi o screenshot del desktop.
 - `validate.cmd` completo: solution + quattro tool senza errori/avvisi; **180/180 xUnit passati**. Code-behind, ViewModel, traduzioni e logica Core/Application/Infrastructure invariati. Output nativo non ripetuto.
-- [Anteprime, metodo e limiti](GUI.md). Restano i controlli manuali DPI e tastiera.
+- [Anteprime, metodo e limiti](../GUI.md). Restano i controlli manuali DPI e tastiera.
 
 ## 3.9.0-alpha.5 — 13 novembre 2026 (F2b — sostituzione condizionale simulata)
 
@@ -412,7 +412,7 @@
 - Introdotto port `IConditionalReplacementTarget` con confronto/modifica indivisibili, implementato soltanto da `SimulatedReplacementTarget` sotto lock. Receipt completa distinta da invio non verificato ed errore dopo possibili effetti; nessun retry o rollback automatico.
 - Nuovo `Ristretto.ReplacementLab --self-test`: percorso F1b → piano → sostituzione in memoria e scenari di replay, dati modificati, receipt persa, errore dopo effetto. **5/5 passati**.
 - Aggiunti **43 casi xUnit**, suite **180/180 passati**. `validate.cmd` completo: solution e tre tool compilati senza errori/avvisi; restore locale. Script e archivio aggiornati alla alpha.5.
-- GUI Preview 8, matcher, SQLite e logica Win32 invariati. Prova nativa non ripetuta, nessuna espansione in app esterne abilitata. [Contratto e limiti](F2B_CONDITIONAL_REPLACEMENT.md).
+- GUI Preview 8, matcher, SQLite e logica Win32 invariati. Prova nativa non ripetuta, nessuna espansione in app esterne abilitata. [Contratto e limiti](../F2B_CONDITIONAL_REPLACEMENT.md).
 
 ## 3.9.0-alpha.4 — 13 novembre 2026 (benchmark e allocazioni Core)
 
@@ -420,14 +420,14 @@
 - Baseline misurata sulla alpha.3 e confronto con alpha.4: 1.101.210 eventi per versione, nessuna decisione errata. `CompiledTriggerCatalog` usa lookup ordinali su `ReadOnlySpan<char>` al posto di sottostringhe allocate per suffisso. D10 buffer pieno: media 24.320 → 4.592 byte/evento (-81%); nessuna promessa di speedup generale.
 - Due test di regressione per prefissi Unicode lunghi: suite **137/137 passati**. Script di validazione compilano anche il benchmark senza avviarlo.
 - Prova Windows F2a tentata sulla alpha.3: `target_changed`, uscita 3, nessun `SendInput`. Ricezione Unicode e compatibilità con editor esterni ancora non verificate. GUI Preview 8, SQLite e logica dell'adapter Windows invariati.
-- [Misure, riproduzione e limiti](CORE_BENCHMARK.md).
+- [Misure, riproduzione e limiti](../CORE_BENCHMARK.md).
 
 ## Verifica alpha.3 — 13 novembre 2026 (Windows)
 
 - Eseguiti build Release della solution e del laboratorio con .NET SDK 10.0.403: nessun errore o avviso. Suite xUnit: **135 passati, 0 falliti, 0 ignorati**.
 - Completato `scripts\validate.cmd` con dipendenze locali, dopo un errore TLS nel restore online. Audit NuGet non eseguito nella verifica offline.
 - Disattivata la telemetria di build negli script Windows/Bash per evitare scritture del componente Avalonia nel profilo; corretto il controllo versione obsoleto di `validate.sh`.
-- Esclusi cache locale e risultati temporanei dal pacchetto sorgenti. La GUI e il codice funzionale restano invariati. Prova interattiva F2a e test Linux/macOS non eseguiti. I rapporti di questa build storica sono stati sostituiti dall'[ultima validazione conservata](../reports/README.md).
+- Esclusi cache locale e risultati temporanei dal pacchetto sorgenti. La GUI e il codice funzionale restano invariati. Prova interattiva F2a e test Linux/macOS non eseguiti. I rapporti di questa build storica sono stati sostituiti dall'[ultima validazione conservata](../../reports/README.md).
 
 ## 3.9.0-alpha.3 — 13 novembre 2026 (F2a — laboratorio Windows Unicode controllato)
 
@@ -435,7 +435,7 @@
 - Aggiunto il gate puro `WindowsExplicitTestTargetGate` e i relativi test xUnit per il rifiuto fail-closed di cambi focus/PID, password, controlli di classe diversa, invisibili, disabilitati e readonly.
 - Introdotto tool separato `Ristretto.WindowsOutputLab`: esecuzione soltanto su richiesta `--self-test`, processo figlio con campo Win32 `EDIT` controllato, verifica destinatario, invio della fixture Unicode tramite l'adapter esistente e confronto esatto del testo ricevuto nel solo campo di test.
 - `validate.cmd` compila il laboratorio ma **non lo avvia**. Nessuna modifica GUI, schema SQLite, adapter esistente o riconoscimento F1. Nessun global hook e nessuna sostituzione di trigger.
-- **Verificato qui:** controlli statici e archivio. **Non verificato qui:** build .NET10/xUnit alpha.3 e funzionamento reale Win32 (richiede prova Windows esplicita). [Specifica F2a](F2A_WINDOWS_CONTROLLED_LAB.md).
+- **Verificato qui:** controlli statici e archivio. **Non verificato qui:** build .NET10/xUnit alpha.3 e funzionamento reale Win32 (richiede prova Windows esplicita). [Specifica F2a](../F2A_WINDOWS_CONTROLLED_LAB.md).
 
 ## 3.9.0-alpha.2.1 — 13 novembre 2026 (hotfix F1b — attivazione Immediate)
 
@@ -452,7 +452,7 @@
 - Riutilizzato `CompiledTriggerCatalog` con API interne per suffix validi e proper-prefix senza duplicare l'indice. Invariato l'endpoint `CommittedInputSession` di F1a.
 - Aggiunta suite `TriggerActivationSessionTests` con sequenze Unicode, timestamp, contesto protetto, chunk bulk, overlap e indice da 10k.
 - Nessun hook, nessuna cancellazione/iniezione, nessuna modifica a SQLite, XAML, ViewModel o adapter Win32. L'output rimane copia manuale nel picker.
-- Documentato [contratto F1b](F1B_ACTIVATION_POLICY.md), roadmap e handoff. **Verificato qui:** static check e integrità pacchetto; **NON eseguiti:** build .NET, xUnit, benchmark di latenza e prove in editor Windows.
+- Documentato [contratto F1b](../F1B_ACTIVATION_POLICY.md), roadmap e handoff. **Verificato qui:** static check e integrità pacchetto; **NON eseguiti:** build .NET, xUnit, benchmark di latenza e prove in editor Windows.
 
 ## 3.9.0-alpha.1 — 13 novembre 2026 (F1a — motore Unicode non collegato)
 
@@ -469,7 +469,7 @@
 - Finestra Main 980×640 con sidebar 226 DIP; editor con campo contenuto iniziale 225 DIP, campi in ScrollViewer e barra azioni persistente al resize; intestazione riorganizzata con azione prima del nome.
 - Picker 600×390: anteprima 84 DIP senza cornice completa, risultati più densi, minimo 500×365; Invio/Esc, anteprima e copia manuale preservati.
 - Piccolo affinamento dei controlli compact (29/32 DIP). Intatti VM, SQLite, lingua, tema, importatori e output Windows scollegato.
-- Validatori statici aggiornati e screenshot Preview 7 conservati all'epoca; verificati XAML/risorse/ZIP. **Non verificati allora:** build .NET, xUnit e resa reale Preview 8. Audit poi consolidato nella [guida GUI](GUI.md).
+- Validatori statici aggiornati e screenshot Preview 7 conservati all'epoca; verificati XAML/risorse/ZIP. **Non verificati allora:** build .NET, xUnit e resa reale Preview 8. Audit poi consolidato nella [guida GUI](../GUI.md).
 
 ## 3.8.0-preview.7 — 13 novembre 2026 (riduzione della densità visiva)
 
@@ -478,7 +478,7 @@
 - Picker 650×480, risultati a tutta larghezza, preview breve sotto la lista; rimangono la selezione e la copia manuale, con viewport minimo per tre elementi.
 - Introdotta la classe visiva `compact` solo nelle finestre operative; mantenuti i template, i token neutri e i dialog precedenti. Nessun cambiamento ai ViewModel, SQLite, importatori o backend.
 - Aggiornati i validatori statici alla nuova geometria, versione, documentazione e riferimento alle schermate Preview 6.
-- **Verificato allora:** controlli statici e integrità ZIP. **Non verificato allora:** build .NET, xUnit, resa e usabilità della Preview 7. Audit poi consolidato nella [guida GUI](GUI.md).
+- **Verificato allora:** controlli statici e integrità ZIP. **Non verificato allora:** build .NET, xUnit, resa e usabilità della Preview 7. Audit poi consolidato nella [guida GUI](../GUI.md).
 
 ## 3.8.0-preview.6 — 13 novembre 2026 (reset grafico implementato, da validare)
 
@@ -522,7 +522,7 @@
 - Verifiche XAML statiche eseguite; compilazione, xUnit e verifica grafica della Preview 4 ancora da eseguire.
 
 
-Questo file registra **solo modifiche effettive** del progetto. Il lavoro futuro è in [ROADMAP.md](ROADMAP.md). Gli audit grafici superati sono consolidati nella guida GUI; le specifiche tecniche conservano le motivazioni ancora utili.
+Questo file registra **solo modifiche effettive** del progetto. Il lavoro futuro è in [ROADMAP.md](../ROADMAP.md). Gli audit grafici superati sono consolidati nella guida GUI; le specifiche tecniche conservano le motivazioni ancora utili.
 
 ## v3.8.0-preview.3 — 13 novembre 2026 · Design system e picker ridisegnati (compilata e testata su Windows; grafica non approvata)
 

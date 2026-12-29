@@ -2,7 +2,7 @@
 
 **Aggiornamento alpha.7:** è disponibile una prova separata `--replacement-test` con [sostituzione e rilettura in un EDIT posseduto](F2B_WINDOWS_OWNED_EDIT.md), 21/21 scenari nativi passati. Usa messaggi al proprio controllo sul thread UI; non verifica SendInput. Questa pagina resta il manuale della modalità F2a `--self-test`, senza prova di consegna superata.
 
-**Stato corrente:** tool compilato nell'ultima [validazione alpha.7](../reports/WINDOWS_ALPHA7_VALIDATION.json), test del gate puro inclusi nei 180 xUnit passati. Un tentativo interattivo nella alpha.3 è stato bloccato con `target_changed`, uscita 3, prima di SendInput; la consegna resta non qualificata. Il risultato è conservato nel [changelog](CHANGELOG.md), senza mantenere log duplicati delle vecchie build.
+**Stato corrente:** tool compilato nell'ultima [validazione alpha.7](../reports/WINDOWS_ALPHA7_VALIDATION.json), test del gate puro inclusi nei 180 xUnit passati. Un tentativo interattivo nella alpha.3 è stato bloccato con `target_changed`, uscita 3, prima di SendInput; la consegna resta non qualificata. Il risultato è conservato nel [changelog](storico/CHANGELOG.md), senza mantenere log duplicati delle vecchie build.
 
 Non si avvia con Ristretto e non abilita hook globali o autoespansione.
 

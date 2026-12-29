@@ -28,7 +28,7 @@ Build di solution/quattro tool e 506 xUnit ripetuti con esito positivo da una nu
 
 Non sono stati avviati programmi grafici, usati appunti reali o inviati tasti. Test nativi/Node precedenti non ripetuti per questo incremento. La latenza percepita, i tempi di costruzione dell'indice e la memoria su librerie grandi **non sono stati misurati**: il cambiamento riduce il lavoro ripetuto per query, senza attestare obiettivi prestazionali della GUI.
 
-[Riepilogo JSON](../reports/PICKER_SEARCH_VALIDATION.json) · [log build e test](../reports/picker-search-validation.log) · [incremento precedente Inserisci](ALPHA20_3_PICKER_SESSION.md).
+[Riepilogo JSON](../../reports/PICKER_SEARCH_VALIDATION.json) · [log build e test](../../reports/picker-search-validation.log) · [incremento precedente Inserisci](ALPHA20_3_PICKER_SESSION.md).
 
 ## Prove sul desktop ancora aperte
 

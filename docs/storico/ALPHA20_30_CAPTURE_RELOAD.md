@@ -20,4 +20,4 @@ YamlDotNet 18.1.0 è interessato da [GHSA-r5w3-c3gf-w53h](https://github.com/adv
 
 ## Limiti
 
-Il flusso della vera Desktop.App non ha una prova automatica: i test usano il coordinatore, i controlli reali su backend headless e SQLite sintetico. Restano aperti tastiera fisica, focus e DPI nella [matrice Windows](WINDOWS_QUALIFICATION_PLAN.md). [Verifiche](../reports/ALPHA20_30_CHECKS.md).
+Il flusso della vera Desktop.App non ha una prova automatica: i test usano il coordinatore, i controlli reali su backend headless e SQLite sintetico. Restano aperti tastiera fisica, focus e DPI nella [matrice Windows](../WINDOWS_QUALIFICATION_PLAN.md). [Verifiche](../../reports/ALPHA20_30_CHECKS.md).

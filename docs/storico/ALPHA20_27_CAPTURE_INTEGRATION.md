@@ -37,4 +37,4 @@ Le prove fanno parte anche di CORE e CI. `Avalonia.Headless.XUnit` è una dipend
 
 Il backend headless prova dispatch, focus fra controlli, disposizione e collegamento al database. Non certifica la resa dei font su Windows, DPI reali, tastiere fisiche, AltGr/IME, attivazione del sistema operativo o sospensione/ripristino di `RegisterHotKey`. Non sono stati acquisiti nuovi screenshot.
 
-R2.08 avanza ma rimane aperta con R2.01/R2.09. Seguire la [matrice Windows](WINDOWS_QUALIFICATION_PLAN.md); lasciare i suoi casi desktop `NOT_RUN` finché non vengono eseguiti davvero. [Risultati della release](../reports/ALPHA20_27_CHECKS.md).
+R2.08 avanza ma rimane aperta con R2.01/R2.09. Seguire la [matrice Windows](../WINDOWS_QUALIFICATION_PLAN.md); lasciare i suoi casi desktop `NOT_RUN` finché non vengono eseguiti davvero. [Risultati della release](../../reports/ALPHA20_27_CHECKS.md).

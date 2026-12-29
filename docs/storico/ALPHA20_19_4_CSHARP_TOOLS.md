@@ -28,4 +28,4 @@ La qualificazione Notepad conserva cartelle di sessione isolate, confronto Unico
 
 **Implementato nei sorgenti.** Il compilatore .NET e gli xUnit non sono disponibili in questo ambiente; non viene dichiarato un test Windows passato per questa migrazione. La conferma più recente dell'utente è il `GATE CORE: PASS` della 20.19.3.
 
-Per verificare: [Guida in italiano](BUILD_AND_TEST.md).
+Per verificare: [Guida in italiano](../BUILD_AND_TEST.md).

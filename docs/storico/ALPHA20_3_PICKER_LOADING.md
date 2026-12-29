@@ -34,7 +34,7 @@ Il tool `Ristretto.UiReview` è stato adattato per elaborare le continuazioni de
 
 Non sono stati avviati Ristretto, VS Code o laboratori grafici. Test nativi e Node precedenti non ripetuti. Non sono state misurate latenza o memoria della GUI, né esercitati appunti reali o digitazione IME.
 
-[Riepilogo JSON](../reports/PICKER_LOADING_VALIDATION.json) · [log build e test](../reports/picker-loading-validation.log) · [indice Unicode precedente](ALPHA20_3_PICKER_SEARCH.md).
+[Riepilogo JSON](../../reports/PICKER_LOADING_VALIDATION.json) · [log build e test](../../reports/picker-loading-validation.log) · [indice Unicode precedente](ALPHA20_3_PICKER_SEARCH.md).
 
 ## Prove desktop ancora aperte
 

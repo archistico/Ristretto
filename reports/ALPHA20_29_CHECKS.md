@@ -20,4 +20,4 @@ Il pacchetto completo contiene **519 file**, incluso il manifest. Rapporti e doc
 
 I 21 casi nativi della 20.28 sono evidenza storica e non vengono conteggiati come rieseguiti per questa modifica visuale. Non sono stati aggiunti test unitari per replicare i valori di stile; si riutilizzano i test di comportamento e disposizione già esistenti. Restore da cache/feed locale; audit vulnerabilità online non eseguito.
 
-[Rapporto strutturato](ALPHA20_29_VALIDATION.json) · [misure degli 80 render](alpha20-29-ui-review.json) · [log](alpha20-29-validation.log) · [anteprime e metriche](../docs/ALPHA20_29_HOTKEY_STYLE.md).
+[Rapporto strutturato](ALPHA20_29_VALIDATION.json) · [misure degli 80 render](alpha20-29-ui-review.json) · [log](alpha20-29-validation.log) · [anteprime e metriche](../docs/storico/ALPHA20_29_HOTKEY_STYLE.md).

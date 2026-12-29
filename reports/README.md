@@ -1,3 +1,7 @@
+## Revisione documentale — 29 dicembre 2026
+
+[Rapporto](DOCS_REVIEW_2026_12_29.md): riordino dei documenti e immagini aggiornate sulla baseline 20.32.
+
 ## Alpha 20.32 — ultimo rapporto funzionale
 
 [Verifiche](ALPHA20_32_CHECKS.md) · [ricevute native](alpha20-32-native-hotkeys.json). 883 xUnit e 32 Node passati, tre nuovi casi su cambio gruppo e ripristino delle impostazioni.
@@ -38,61 +42,61 @@
 
 [Verifiche Alpha 20.23](ALPHA20_23_CHECKS.md) — osservatore WinEvent, controlli disponibili e test Windows ancora aperti.
 
-**Hotfix Alpha 20.19.5:** [stato verifica](ALPHA20_19_5_VALIDATION_STATUS.json) · [correzione CS9174](../docs/ALPHA20_19_5_CS9174_FIX.md). Due errori di compilazione confermati dall’utente sulla 20.19.4; corretti nei sorgenti 20.19.5, build/tool C# della nuova versione ancora NOT_RUN.
+**Hotfix Alpha 20.19.5:** [stato verifica](ALPHA20_19_5_VALIDATION_STATUS.json) · [correzione CS9174](../docs/storico/ALPHA20_19_5_CS9174_FIX.md). Due errori di compilazione confermati dall’utente sulla 20.19.4; corretti nei sorgenti 20.19.5, build/tool C# della nuova versione ancora NOT_RUN.
 
-**Stato corrente Alpha 20.19.3:** [rapporto strutturato](ALPHA20_19_3_VALIDATION_STATUS.json) · [correzione startup CLI Windows](../docs/ALPHA20_19_3_STARTUP_CLI_ENCODING.md). I PASS della build/xUnit Alpha 20.19.2 sono confermati dall'utente; il test CLI della 20.19.2 era FAIL per la decodifica. Non trasferire questi esiti alla 20.19.3.
+**Stato corrente Alpha 20.19.3:** [rapporto strutturato](ALPHA20_19_3_VALIDATION_STATUS.json) · [correzione startup CLI Windows](../docs/storico/ALPHA20_19_3_STARTUP_CLI_ENCODING.md). I PASS della build/xUnit Alpha 20.19.2 sono confermati dall'utente; il test CLI della 20.19.2 era FAIL per la decodifica. Non trasferire questi esiti alla 20.19.3.
 
-**Stato corrente Alpha 20.19.2:** [rapporto strutturato](ALPHA20_19_2_VALIDATION_STATUS.json) · [correzione gate PowerShell](../docs/ALPHA20_19_2_VERSION_GATE_FIX.md). I controlli Python/Node/statici risultano PASS; PowerShell Windows, build .NET, xUnit e prove native restano NOT_RUN in questa consegna.
+**Stato corrente Alpha 20.19.2:** [rapporto strutturato](ALPHA20_19_2_VALIDATION_STATUS.json) · [correzione gate PowerShell](../docs/storico/ALPHA20_19_2_VERSION_GATE_FIX.md). I controlli Python/Node/statici risultano PASS; PowerShell Windows, build .NET, xUnit e prove native restano NOT_RUN in questa consegna.
 
-**Stato corrente Alpha 20.19:** [rapporto strutturato](ALPHA20_19_VALIDATION_STATUS.json), [dettagli R5](../docs/ALPHA20_19_FOCUS_BOUNDARY.md). Nuovo codice e prove Windows non ancora compilati/eseguiti con .NET in questa consegna.
+**Stato corrente Alpha 20.19:** [rapporto strutturato](ALPHA20_19_VALIDATION_STATUS.json), [dettagli R5](../docs/storico/ALPHA20_19_FOCUS_BOUNDARY.md). Nuovo codice e prove Windows non ancora compilati/eseguiti con .NET in questa consegna.
 
-**Stato corrente Alpha 20.18.1:** [rapporto strutturato](ALPHA20_18_1_VALIDATION_STATUS.json), [dettagli correzione](../docs/ALPHA20_18_1_CLIPBOARD_CS0618.md). Il test manuale Notepad Alpha 20.18 è PASS sul documento sintetico salvato (conferma dell'utente), ma gli xUnit e la compilazione della nuova Alpha sono NOT_RUN.
+**Stato corrente Alpha 20.18.1:** [rapporto strutturato](ALPHA20_18_1_VALIDATION_STATUS.json), [dettagli correzione](../docs/storico/ALPHA20_18_1_CLIPBOARD_CS0618.md). Il test manuale Notepad Alpha 20.18 è PASS sul documento sintetico salvato (conferma dell'utente), ma gli xUnit e la compilazione della nuova Alpha sono NOT_RUN.
 
 **Alpha 20.12:** [rapporto corrente](ALPHA20_12_VALIDATION_STATUS.json) — controlli Python/Node/statici, .NET e Notepad reale `NOT_RUN`. Risultati storici delle Alpha precedenti rimangono documentati ma non vengono trasferiti.
 
 # Evidenze di verifica — Ristretto
 
-**Versione corrente Alpha 20.15:** [rapporto strutturato](ALPHA20_15_VALIDATION_STATUS.json) · [metodo](../docs/ALPHA20_15_ENTER_REGRESSION_FIX.md). Controlli Python, Node e statici eseguiti nella preparazione; **compilazione .NET, nuovi xUnit e prove desktop Windows NON ESEGUITI**. I risultati delle Alpha precedenti, riportati qui sotto, restano evidenze storiche e non sono stati rieseguiti sulla versione corrente.
+**Versione corrente Alpha 20.15:** [rapporto strutturato](ALPHA20_15_VALIDATION_STATUS.json) · [metodo](../docs/storico/ALPHA20_15_ENTER_REGRESSION_FIX.md). Controlli Python, Node e statici eseguiti nella preparazione; **compilazione .NET, nuovi xUnit e prove desktop Windows NON ESEGUITI**. I risultati delle Alpha precedenti, riportati qui sotto, restano evidenze storiche e non sono stati rieseguiti sulla versione corrente.
 
 ## Archivio storico
 
-**Alpha 20.7:** gate `ci` predisposto, non ancora eseguito su GitHub/Windows. Esiti locali: 26 Python, 32 Node e audit strutturale passati; nessuna nuova prova .NET o desktop. [Rapporto](../docs/ALPHA20_7_CI.md). I report generati dai gate rimangono in `.local-cache/gates` e non sono spediti nello ZIP.
+**Alpha 20.7:** gate `ci` predisposto, non ancora eseguito su GitHub/Windows. Esiti locali: 26 Python, 32 Node e audit strutturale passati; nessuna nuova prova .NET o desktop. [Rapporto](../docs/storico/ALPHA20_7_CI.md). I report generati dai gate rimangono in `.local-cache/gates` e non sono spediti nello ZIP.
 
 
 
-**Nuova verifica Alpha 20.6:** i rapporti runtime del gate finiscono in `.local-cache/gates` e non sono inclusi nel pacchetto; consulta [la specifica dei gate](../docs/ALPHA20_6_QUALITY_GATES.md). I rapporti storici della 20.5 non sono prove della 20.6.
+**Nuova verifica Alpha 20.6:** i rapporti runtime del gate finiscono in `.local-cache/gates` e non sono inclusi nel pacchetto; consulta [la specifica dei gate](../docs/storico/ALPHA20_6_QUALITY_GATES.md). I rapporti storici della 20.5 non sono prove della 20.6.
 
 ## Alpha 20.5 — Profili dati
 
-[STARTUP_PROFILE_VALIDATION.json](STARTUP_PROFILE_VALIDATION.json), [esiti CLI](STARTUP_PROFILE_CLI.json) e [log build/test](startup-profile-validation.log): 588 xUnit passati (30 nuovi casi), dieci controlli del vero entry point, solution/quattro strumenti compilati, audit e sette Python passati. Database e pipe sintetici; nessun avvio grafico o clipboard reale. [Metodo e limiti](../docs/ALPHA20_5_STARTUP_PROFILES.md).
+[STARTUP_PROFILE_VALIDATION.json](STARTUP_PROFILE_VALIDATION.json), [esiti CLI](STARTUP_PROFILE_CLI.json) e [log build/test](startup-profile-validation.log): 588 xUnit passati (30 nuovi casi), dieci controlli del vero entry point, solution/quattro strumenti compilati, audit e sette Python passati. Database e pipe sintetici; nessun avvio grafico o clipboard reale. [Metodo e limiti](../docs/storico/ALPHA20_5_STARTUP_PROFILES.md).
 
 ## Alpha 20.4 — Invio nel picker
 
-[ENTER_INSERT_VALIDATION.json](ENTER_INSERT_VALIDATION.json) e [log build/test](enter-insert-validation.log): 558 xUnit passati (50 ViewModel, otto nuovi casi), solution e quattro strumenti compilati; audit e sette Python passati. Nessun avvio grafico o clipboard reale. [Metodo](../docs/ALPHA20_4_ENTER_INSERT.md).
+[ENTER_INSERT_VALIDATION.json](ENTER_INSERT_VALIDATION.json) e [log build/test](enter-insert-validation.log): 558 xUnit passati (50 ViewModel, otto nuovi casi), solution e quattro strumenti compilati; audit e sette Python passati. Nessun avvio grafico o clipboard reale. [Metodo](../docs/storico/ALPHA20_4_ENTER_INSERT.md).
 
 ## Incremento comandi appunti picker
 
-[PICKER_CLIPBOARD_VALIDATION.json](PICKER_CLIPBOARD_VALIDATION.json) e [log build/test](picker-clipboard-validation.log): solution e quattro strumenti compilati, 550 xUnit passati (42 ViewModel, 22 nuovi casi), audit e sette Python passati. Callback sintetici, nessun avvio grafico o clipboard reale. [Metodo](../docs/ALPHA20_3_PICKER_CLIPBOARD.md).
+[PICKER_CLIPBOARD_VALIDATION.json](PICKER_CLIPBOARD_VALIDATION.json) e [log build/test](picker-clipboard-validation.log): solution e quattro strumenti compilati, 550 xUnit passati (42 ViewModel, 22 nuovi casi), audit e sette Python passati. Callback sintetici, nessun avvio grafico o clipboard reale. [Metodo](../docs/storico/ALPHA20_3_PICKER_CLIPBOARD.md).
 
 ## Incremento caricamento picker
 
-[PICKER_LOADING_VALIDATION.json](PICKER_LOADING_VALIDATION.json) e [log build/test](picker-loading-validation.log): solution e quattro strumenti compilati, 528 xUnit passati (20 ViewModel, 22 nuovi casi complessivi), audit statici e sette Python passati. Nessun avvio di Avalonia o altri processi grafici; UiReview soltanto compilato. [Metodo](../docs/ALPHA20_3_PICKER_LOADING.md).
+[PICKER_LOADING_VALIDATION.json](PICKER_LOADING_VALIDATION.json) e [log build/test](picker-loading-validation.log): solution e quattro strumenti compilati, 528 xUnit passati (20 ViewModel, 22 nuovi casi complessivi), audit statici e sette Python passati. Nessun avvio di Avalonia o altri processi grafici; UiReview soltanto compilato. [Metodo](../docs/storico/ALPHA20_3_PICKER_LOADING.md).
 
 ## Incremento ricerca picker
 
-[PICKER_SEARCH_VALIDATION.json](PICKER_SEARCH_VALIDATION.json) e [log build/test](picker-search-validation.log): solution e quattro strumenti compilati, 506 xUnit passati (30 ricerca, 22 nuovi), audit statici e sette Python passati. Nessun avvio grafico né nuovo benchmark. [Metodo](../docs/ALPHA20_3_PICKER_SEARCH.md).
+[PICKER_SEARCH_VALIDATION.json](PICKER_SEARCH_VALIDATION.json) e [log build/test](picker-search-validation.log): solution e quattro strumenti compilati, 506 xUnit passati (30 ricerca, 22 nuovi), audit statici e sette Python passati. Nessun avvio grafico né nuovo benchmark. [Metodo](../docs/storico/ALPHA20_3_PICKER_SEARCH.md).
 
 ## Incremento ciclo di vita picker
 
-[PICKER_INSERT_SESSION_VALIDATION.json](PICKER_INSERT_SESSION_VALIDATION.json) e [log build/test](picker-insert-session-validation.log): solution e quattro strumenti compilati, 484 xUnit passati (36 picker), audit statici e sette test Python passati. Adapter simulati; nessun nuovo avvio grafico o test nativo. [Metodo](../docs/ALPHA20_3_PICKER_SESSION.md).
+[PICKER_INSERT_SESSION_VALIDATION.json](PICKER_INSERT_SESSION_VALIDATION.json) e [log build/test](picker-insert-session-validation.log): solution e quattro strumenti compilati, 484 xUnit passati (36 picker), audit statici e sette test Python passati. Adapter simulati; nessun nuovo avvio grafico o test nativo. [Metodo](../docs/storico/ALPHA20_3_PICKER_SESSION.md).
 
 ## Suite host VS Code
 
-[VSCODE_HOST_VALIDATION.json](VSCODE_HOST_VALIDATION.json): runner isolato eseguito, renderer di VS Code 1.127.0 non avviato (codice 49), **0 scenari host verificati**. Implementati 14 scenari; sintassi e 32 test Node passati. [Metodo](../docs/ALPHA20_3_VSCODE_HOST_TESTS.md).
+[VSCODE_HOST_VALIDATION.json](VSCODE_HOST_VALIDATION.json): runner isolato eseguito, renderer di VS Code 1.127.0 non avviato (codice 49), **0 scenari host verificati**. Implementati 14 scenari; sintassi e 32 test Node passati. [Metodo](../docs/storico/ALPHA20_3_VSCODE_HOST_TESTS.md).
 
 ## Baseline corrente Alpha 20.3
 
-Build Release di solution e quattro strumenti, 466 xUnit, 31 scenari nativi EDIT posseduto, smoke cooperante/remoto, 32 Node e contratto .NET→Node verificati con restore locale. [Metodo, correzioni e limiti](../docs/ALPHA20_3_VALIDATION.md).
+Build Release di solution e quattro strumenti, 466 xUnit, 31 scenari nativi EDIT posseduto, smoke cooperante/remoto, 32 Node e contratto .NET→Node verificati con restore locale. [Metodo, correzioni e limiti](../docs/storico/ALPHA20_3_VALIDATION.md).
 
 - [Riepilogo JSON](WINDOWS_ALPHA20_3_VALIDATION.json)
 - [Risultati xUnit](windows-alpha20-3-tests.trx)
@@ -103,7 +107,7 @@ La prova manuale Inserisci del picker e il vero host VS Code restano da eseguire
 
 ## Baseline storica Alpha 7
 
-**Le versioni alpha.8 e alpha.9 non sostituiscono le evidenze Windows alpha.7.** Il nuovo laboratorio in secondo processo è nei sorgenti, ma non è stato provato su Windows. Seguire [Alpha 9](../docs/ALPHA9_COOPERATING_PROCESS.md) per registrare un rapporto *nuovo*, privo di testo digitato.
+**Le versioni alpha.8 e alpha.9 non sostituiscono le evidenze Windows alpha.7.** Il nuovo laboratorio in secondo processo è nei sorgenti, ma non è stato provato su Windows. Seguire [Alpha 9](../docs/storico/ALPHA9_COOPERATING_PROCESS.md) per registrare un rapporto *nuovo*, privo di testo digitato.
 
 | File | Significato |
 |---|---|
@@ -118,7 +122,7 @@ La prova manuale Inserisci del picker e il vero host VS Code restano da eseguire
 | [core-benchmark-alpha4.json](core-benchmark-alpha4.json) | Stessa misura dopo ottimizzazione |
 | [core-benchmark-comparison.json](core-benchmark-comparison.json) | Confronto delle allocazioni e latenze |
 
-I rapporti precedenti, i log di build duplicati e la prova nativa intermedia da 20 casi sono stati spostati in `.local-cache/cleanup-recovery`, esclusa dal progetto distribuito. I risultati storici restano nel [changelog](../docs/CHANGELOG.md). Il tentativo F2a SendInput della alpha.3 era stato bloccato da `target_changed` prima dell'invio: non è una prova superata di consegna.
+I rapporti precedenti, i log di build duplicati e la prova nativa intermedia da 20 casi sono stati spostati in `.local-cache/cleanup-recovery`, esclusa dal progetto distribuito. I risultati storici restano nel [changelog](../docs/storico/CHANGELOG.md). Il tentativo F2a SendInput della alpha.3 era stato bloccato da `target_changed` prima dell'invio: non è una prova superata di consegna.
 
 Per la GUI sono conservati separatamente [32 render e registro originali](../design/current/review.json) della alpha.6 e il [CSV dei contrasti](../data/UI_PREVIEW9_CONTRAST.csv). Il benchmark risale alla alpha.4; né benchmark né render sono stati rieseguiti nella alpha.7 o durante la pulizia.
 

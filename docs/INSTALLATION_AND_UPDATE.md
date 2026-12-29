@@ -32,7 +32,7 @@ Con l'SDK già installato puoi anche avviare `Ristretto.exe` dalla cartella `src
 
 Crea un gruppo e uno snippet, compila nome, trigger e testo, poi salva. Per una hotkey premi **Registra…**, premi e rilascia la combinazione, scegli **Usa combinazione** e salva di nuovo.
 
-Prova il richiamo in un documento vuoto di Blocco note. Per usare il picker, lascia il cursore nel documento e premi **Ctrl+Shift+Space**; cerca lo snippet e premi Invio sul risultato selezionato. L'inserimento usa gli appunti. [Funzionamento](../README.md#come-funziona) · [Guida alla registrazione](ALPHA20_26_HOTKEY_CAPTURE.md).
+Prova il richiamo in un documento vuoto di Blocco note. Per usare il picker, lascia il cursore nel documento e premi **Ctrl+Shift+Space**; cerca lo snippet e premi Invio sul risultato selezionato. L'inserimento usa gli appunti. [Funzionamento](../README.md#come-funziona) · [Guida alla registrazione](storico/ALPHA20_26_HOTKEY_CAPTURE.md).
 
 ## Dove sono i dati
 

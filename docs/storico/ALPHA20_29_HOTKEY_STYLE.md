@@ -17,9 +17,9 @@ Le istruzioni sono più brevi nelle cinque lingue e compaiono una sola volta. La
 
 Sono render dei controlli reali, prodotti **fuori schermo con Avalonia/Skia**, senza finestre Windows, database, appunti o registrazioni native. Non sono screenshot del desktop né una prova DPI.
 
-![Form hotkey, tema chiaro](../design/hotkey-capture-20-29/light-it.png)
+![Form hotkey, tema chiaro](../../design/hotkey-capture-20-29/light-it.png)
 
-![Form hotkey, tema scuro](../design/hotkey-capture-20-29/dark-it.png)
+![Form hotkey, tema scuro](../../design/hotkey-capture-20-29/dark-it.png)
 
 ## Come ripetere il controllo
 
@@ -29,4 +29,4 @@ dotnet run -c Release --project tools/Ristretto.UiReview -- --output .local-cach
 
 La cartella deve essere nuova. Il comando genera 80 PNG e `review.json`: cinque lingue × due temi × larghezza normale/minima × attesa/tasti premuti/pronta/non valida. Verifica che le azioni siano contenute nel client. Il backend Headless 11.3.22 è una dipendenza solo dello strumento, allineata ad Avalonia.
 
-L'acquisizione, Tab/Shift+Tab, annullamento, rimozione e salvataggio mantengono il flusso precedente, coperto dai 50 casi esistenti della cattura. [Verifiche della release](../reports/ALPHA20_29_CHECKS.md).
+L'acquisizione, Tab/Shift+Tab, annullamento, rimozione e salvataggio mantengono il flusso precedente, coperto dai 50 casi esistenti della cattura. [Verifiche della release](../../reports/ALPHA20_29_CHECKS.md).

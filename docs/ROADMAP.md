@@ -10,14 +10,14 @@ Questa è la fonte delle attività future. [Stato corrente](CURRENT_STATE.md) de
 
 | Area | Evidenza disponibile | Ancora aperto |
 | --- | --- | --- |
-| Build e controlli | Gate CI locale e da ZIP nuovo: 883 xUnit, 32 Node, 23 regressioni degli strumenti, 10 CLI e contratto .NET→Node passati | Audit dipendenze online e attestazione dell'esecuzione remota della CI |
-| Libreria e dati | SQLite schema 2, migrazione da 1, backup e import/export verificati su dati sintetici | Recupero dopo interruzioni e aggiornamento completo osservato sul desktop |
-| Picker e hotkey per snippet | Flussi base in Blocco note e nuova conferma hotkey dopo la 20.27; 21 casi nativi con collisioni fra processi passati in 20.28 | Orchestrazione Desktop.App, appunti, focus, durata e altri editor |
-| Form Registra hotkey | 20.27: 22 casi UI headless e due di stato aggiuntivi; Shift+Tab e disposizione dei pulsanti corretti | Acquisizione e sospensione/ripristino reali sul desktop |
+| Build e controlli | Gate CI locale e da ZIP nuovo: 883 xUnit, 32 Node, 23 regressioni degli strumenti, 10 CLI e contratto .NET→Node passati; audit NuGet online senza vulnerabilità (29 dicembre 2026) | Attestazione dell'esecuzione remota della CI |
+| Libreria e dati | SQLite schema 2, migrazione da 1, backup con impostazioni e import/export verificati su dati sintetici | Recupero dopo interruzioni e aggiornamento completo osservato sul desktop |
+| Picker e hotkey per snippet | Richiamo confermato in Blocco note e Notepad++; 21 casi nativi con collisioni fra processi | Orchestrazione Desktop.App, appunti, focus, durata e altri editor |
+| Form Registra hotkey | Stati, dialogo, attesa dei reload e disposizione coperti da test headless | Acquisizione e sospensione/ripristino reali sul desktop |
 | R5 | Lettore Edit, WinEvent e anteprima di trigger disponibili; test inclusi nella suite | Provenienza dell'input, IME e capacità di sostituzione esterna non qualificate |
 | Espansione automatica esterna | Contratti e laboratori controllati disponibili | Adapter di prodotto da qualificare e implementare |
 | Distribuzione | ZIP sorgenti e manifest | Pacchetto eseguibile, licenza, notices e aggiornamento qualificato |
-| Immagini | 32 anteprime storiche main/picker; due nuovi render form 20.29 e verifica di 80 configurazioni offscreen | Screenshot desktop e verifica DPI del prodotto corrente |
+| Immagini | 32 render di libreria e picker della 20.32, form hotkey della 20.29 | Sovrapposizione alla dimensione minima, screenshot desktop e DPI |
 
 I risultati di laboratorio, un test unitario e una conferma manuale hanno perimetri diversi. `NOT_RUN` non equivale a `PASS`.
 
@@ -25,7 +25,7 @@ I risultati di laboratorio, un test unitario e una conferma manuale hanno perime
 
 | Ordine | Incremento candidato | Passi | Risultato richiesto |
 | --- | --- | --- | --- |
-| 1 | **Prossimo incremento — Flusso completo delle hotkey** | Completare R2.01/R2.08/R2.09 dopo UI headless 20.27 e registrazioni native 20.28; correzioni R2.07 | Save/import e notifiche pendenti gestiti nella vera app, tastiera/DPI provati, assegnazioni salvate ripristinate |
+| 1 | **Prossimo incremento — Flusso completo delle hotkey** | R2.07, poi R2.01/R2.08/R2.09 sul desktop | Editor leggibile alla dimensione minima, flusso provato nella vera app, tastiera/DPI provati, assegnazioni salvate ripristinate |
 | 2 | **Affidabilità del flusso manuale** | R2.02–R2.06, R4.03–R4.04 | Picker, dati, appunti e ciclo di vita verificati con una matrice ripetibile |
 | 3 | **R5 — Decisione sulla provenienza** | R5.01–R5.05 | Un target qualificabile con evidenze, oppure un esito negativo motivato |
 | 4 | **R6 — Primo automatismo opt-in** | R6.01–R6.06, solo dopo R5 positivo | Espansione e sostituzione verificate su un solo target dichiarato |
@@ -45,21 +45,13 @@ R5 può avanzare con esperimenti isolati mentre si qualifica R2. L'installer com
 - [x] **R1.05 — Gate distinti.** SOURCE, CORE, CI e FULL con PASS/FAIL/NOT_RUN; prove desktop separate dai gate senza GUI.
 - [ ] **R1.06 — CI remota.** Il workflow esiste. Eseguirlo sul repository di riferimento, raccogliere rapporti e artifact, controllare fallimenti e dipendenze mancanti. **Chiusura:** esecuzione remota attestata; il PASS del comando CI locale resta un'evidenza distinta.
 - [ ] **R1.07 — Licenza e dipendenze.** Inventariare NuGet, font, icone e asset; raccogliere la scelta della licenza del progetto, preparare LICENSE, notices e distinta dei componenti. **Chiusura:** obblighi documentati prima della pubblicazione pubblica, senza dedurre la licenza dal nome della libreria.
-- [ ] **R1.08 — Audit online.** Eseguire l'audit delle dipendenze da una sorgente disponibile, registrare versioni, data ed esiti; risolvere o motivare i problemi trovati. **Chiusura:** restore locale e audit vulnerabilità sono riportati separatamente.
+- [x] **R1.08 — Audit online.** Eseguito il 29 dicembre 2026: corretto YamlDotNet, nessuna vulnerabilità residua nella solution e negli strumenti; da ripetere a ogni consegna. Eseguire l'audit delle dipendenze da una sorgente disponibile, registrare versioni, data ed esiti; risolvere o motivare i problemi trovati. **Chiusura:** restore locale e audit vulnerabilità sono riportati separatamente.
 
 ## 4. R2 — Libreria, picker e hotkey Windows
 
 **Priorità immediata:** R2.01 → R2.08 → R2.09. La prova positiva in Blocco note non chiude l'intera milestone.
 
-**Avanzamento 20.32:** la bozza di un nuovo snippet segue anche la selezione di un altro gruppo. Per R4.03, il ripristino di un backup applica subito lingua, tema e hotkey del picker senza riavvio; restano aperti gli altri casi di aggiornamento, corruzione e interruzione.
-
-**Avanzamento 20.31:** creare un gruppo conserva la bozza del nuovo snippet. L'utente ha confermato su Notepad++ la creazione di uno snippet e l'inserimento tramite hotkey con la 20.30; versioni, combinazione e testo non annotati, quindi le righe della matrice restano aperte.
-
-**Avanzamento 20.30:** la cattura attende le operazioni di libreria già avviate e non si apre se la bozza è stata sostituita; il catalogo ricaricato durante il ripristino viene applicato prima di riattivare le notifiche; conflitti con picker o altri snippet mostrati già nella bozza. Coperti da test di stato e UI headless, non da una prova di Desktop.App. R2.01/R2.08/R2.09 restano aperte. [Dettagli](ALPHA20_30_CAPTURE_RELOAD.md).
-
-**Richiesta visuale 20.29 completata:** form hotkey allineata allo stile compact di libreria e picker, con note condivise, istruzioni brevi e anteprime nei due temi. Verificate 80 configurazioni offscreen; la parte desktop/DPI di R2.06 resta aperta. [Metriche e immagini](ALPHA20_29_HOTKEY_STYLE.md).
-
-**Avanzamento 20.27–20.28:** prove UI headless, salvataggio SQLite e disposizione in cinque lingue/due temi; corretti Shift+Tab e pulsanti fuori dal bordo. Aggiunti 21 casi con worker/coordinatore e registrazioni Windows reali, incluse collisioni fra processi e rilascio dopo terminazione del figlio. [UI headless](ALPHA20_27_CAPTURE_INTEGRATION.md) · [ricevute native](ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md). R2.08/R2.06 restano aperte per hardware/DPI; R2.09 per orchestrazione completa, flussi UI/import e notifiche pendenti.
+**Fatto finora:** cattura e registrazione delle hotkey, conflitti, reload concorrenti e bozze coperti da test automatici (20.25–20.32, [changelog](../CHANGELOG.md)). L'utente ha confermato il richiamo in Blocco note e Notepad++. Restano aperte tastiera fisica, DPI e orchestrazione della vera Desktop.App.
 
 - [ ] **R2.01 — Ambiente e matrice.** La [matrice iniziale è predisposta](WINDOWS_QUALIFICATION_PLAN.md); ambiente, fixture ed esecuzione sono ancora aperti. Preparare un profilo nuovo, snippet sintetici e un documento esterno; annotare versione app/Windows/editor, layout, tema e DPI. Per ciascun caso registrare atteso, osservato, metodo e stato. **Chiusura:** una persona diversa può ripetere i passaggi senza usare la libreria personale.
 - [ ] **R2.08 — Form Registra hotkey.** Provare `ALT + CTRL + SHIFT + B`, modificatori sinistri/destri, ripetizioni, tasti non supportati e più tasti principali. Verificare che il display resti leggibile al rilascio e corrisponda alla combinazione applicata. Provare Usa combinazione, Annulla, Esc, chiusura, rimozione, Tab/Shift+Tab e perdita di focus. **Chiusura:** solo la conferma aggiorna la bozza; solo Salva persiste; nessun gesto incompleto produce una hotkey diversa da quella mostrata.
@@ -68,8 +60,8 @@ R5 può avanzare con esperimenti isolati mentre si qualifica R2. L'installer com
 - [ ] **R2.03 — Appunti effettivi.** Provare Copia e Inserisci con multilinea, CRLF/LF, NFC/NFD, emoji ZWJ, RTL e CJK. Forzare appunti occupati o cambiati, scrittura lenta e comando concorrente. **Chiusura:** testo corretto o rifiuto esplicito, nessun incollamento accodato e nessun ripristino alla cieca degli appunti.
 - [ ] **R2.04 — Destinatario controllato.** Collegare il percorso reale del prodotto a un Edit posseduto da un laboratorio e verificare contenuto/cursore prima e dopo. **Chiusura:** esito ripetibile con ricevuta osservata, distinto dal supporto di un editor esterno.
 - [ ] **R2.05 — Editor esterno e focus.** Partire da Blocco note e registrare casi con caret/selezione, cambio finestra/campo, chiusura del target, modificatori, campi di sola lettura e protetti sintetici. Annotare anche i rifiuti verso app elevate. **Chiusura:** matrice per editor/versione e metodo; il numero di eventi SendInput accettati non è conteggiato come testo verificato.
-- [ ] **R2.06 — Resa, accessibilità e screenshot.** La 20.29 completa lo stile della cattura, il renderer offscreen e due anteprime aggiornate (80 configurazioni verificate). Restano da controllare DPI 100/125/150/200%, focus e nomi accessibili sul desktop; acquisire immagini correnti anche di libreria e picker. **Chiusura:** immagini coerenti con i comandi effettivi e nessuna etichetta o azione tagliata; README aggiornato con provenienza delle immagini.
-- [ ] **R2.07 — Correzioni e riconferma.** Correggere i difetti dimostrati, aggiungere regressioni utili e ripetere i casi coinvolti e i gate pertinenti. **Chiusura:** nessun caso bloccante aperto nelle funzioni dichiarate qualificate.
+- [ ] **R2.06 — Resa, accessibilità e screenshot.** Le immagini di libreria, picker e form sono aggiornate. Restano da controllare DPI 100/125/150/200%, focus e nomi accessibili sul desktop. **Chiusura:** immagini coerenti con i comandi effettivi e nessuna etichetta o azione tagliata; README aggiornato con provenienza delle immagini.
+- [ ] **R2.07 — Correzioni e riconferma.** Difetto aperto: a 800×510 le etichette dell'editor si sovrappongono ai campi; estendere il controllo dei render oltre i pulsanti. Correggere i difetti dimostrati, aggiungere regressioni utili e ripetere i casi coinvolti e i gate pertinenti. **Chiusura:** nessun caso bloccante aperto nelle funzioni dichiarate qualificate.
 
 **Consegna R2:** matrice desktop, rapporti delle correzioni e screenshot attuali. La sola crescita del numero di test non chiude questa milestone.
 
@@ -92,7 +84,7 @@ Può avanzare in parallelo a R5. La consegna pubblica dipende da R1.07 e dalla c
 
 - [ ] **R4.01 — Misure.** Misurare startup, indice, ricerca e apertura con 100 e 10.000 snippet; 50.000 come stress esplorativo. Separare tempi del motore da dispatcher/rendering, cold/warm, percentili e memoria. **Atteso:** rapporto su macchina e dataset dichiarati.
 - [ ] **R4.02 — Budget.** Confrontare le misure con i budget candidati, scegliere soglie sulla macchina di riferimento e correggere solo i colli di bottiglia dimostrati. **Chiusura:** soglie motivate e regressioni misurabili, non latenze GUI dedotte dagli xUnit.
-- [ ] **R4.03 — Aggiornamento e recupero.** Provare passaggio schema 1→2, backup/restauro con hotkey, JSON legacy, conflitti di import, file corrotti, directory indisponibili e interruzione durante le operazioni. Ripetere l'aggiornamento da cartella nuova e con profilo assoluto personalizzato. **Chiusura:** libreria/impostazioni conservate, sorgente del backup intatta e recupero verificato dopo errore.
+- [ ] **R4.03 — Aggiornamento e recupero.** Fatto nella 20.32: impostazioni applicate subito dopo il ripristino. Provare passaggio schema 1→2, backup/restauro con hotkey, JSON legacy, conflitti di import, file corrotti, directory indisponibili e interruzione durante le operazioni. Ripetere l'aggiornamento da cartella nuova e con profilo assoluto personalizzato. **Chiusura:** libreria/impostazioni conservate, sorgente del backup intatta e recupero verificato dopo errore.
 - [ ] **R4.04 — Durata e accessibilità.** Ripetere tray, cattura hotkey, ricerca, reload e sleep/wake per sessioni progressive; osservare handle, thread, memoria e focus. **Chiusura:** nessuna crescita persistente o hotkey rimasta occupata, comandi utilizzabili da tastiera.
 - [ ] **R4.05 — Binari.** Scegliere architettura e runtime dipendente/autocontenuto, produrre un pacchetto e provarlo su ambiente pulito. Definire percorsi dei dati, collegamenti ed eventuale avvio automatico. **Chiusura:** l'utente può avviare senza compilare; requisiti e procedura sono verificati, senza presentare lo ZIP sorgenti come installer.
 - [ ] **R4.06 — Release.** Collegare tag, versioni, hash, licenze/notices e rapporti; verificare installazione, aggiornamento, disinstallazione e ritorno con backup compatibile. Aggiornare README e matrice delle capacità. **Chiusura:** sorgenti e binari corrispondono alle evidenze e nessuna funzione sospesa viene dichiarata disponibile.

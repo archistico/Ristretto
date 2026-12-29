@@ -46,7 +46,7 @@ Verifica ripetuta da una nuova estrazione dello ZIP, inizialmente senza `bin`/`o
 
 Le prove xUnit aprono database e pipe sintetici, senza finestre, appunti o input nativo. Nessun avvio di VS Code o altri programmi grafici. R1.02 resta aperta per conflitti hotkey reali e alias; R2 resta aperta per il comportamento desktop, compreso filtro → Invio → incolla → chiusura picker. Le precedenti prove Node/native non sono state ripetute.
 
-[Riepilogo JSON](../reports/STARTUP_PROFILE_VALIDATION.json) · [log build/test](../reports/startup-profile-validation.log) · [esiti CLI](../reports/STARTUP_PROFILE_CLI.json).
+[Riepilogo JSON](../../reports/STARTUP_PROFILE_VALIDATION.json) · [log build/test](../../reports/startup-profile-validation.log) · [esiti CLI](../../reports/STARTUP_PROFILE_CLI.json).
 
 Per ripetere il controllo CLI dopo la build:
 

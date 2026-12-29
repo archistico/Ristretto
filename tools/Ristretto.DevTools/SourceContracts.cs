@@ -74,7 +74,7 @@ public static class SourceContracts
             "tools/Ristretto.UiReview/Ristretto.UiReview.csproj",
             "tests/TextExpander.Tests/VscodeExportContractTests.cs",
             "tests/TextExpander.Tests/WindowsPickerPasteTests.cs",
-            "docs/F1B_ACTIVATION_POLICY.md", "docs/ALPHA20_18_NOTEPAD_DIAGNOSTICS.md",
+            "docs/F1B_ACTIVATION_POLICY.md", "docs/storico/ALPHA20_18_NOTEPAD_DIAGNOSTICS.md",
             "tools/ristretto-vscode-extension/cli/verify-dotnet-export.js"
         }) _ = Read(file);
         try

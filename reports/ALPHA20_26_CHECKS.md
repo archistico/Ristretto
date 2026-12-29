@@ -9,4 +9,4 @@
 
 **GATE CI: PASS** nella cartella di lavoro e nello ZIP estratto in una cartella nuova senza `bin`/`obj`: 846 xUnit, 23 regressioni C#, dieci CLI, 32 Node e contratto .NET→Node passati. Solution e cinque strumenti compilati senza warning. Manifest di 492 hash verificato; hash dei sorgenti uguali. Restore locale; audit vulnerabilità online `NOT_RUN`. I rapporti aggiornati dopo l'estrazione mantengono invariati i sorgenti compilati.
 
-[Esiti dei gate e hash](ALPHA20_26_VALIDATION.json) · [log](alpha20-26-validation.log) · [Uso e limiti](../docs/ALPHA20_26_HOTKEY_CAPTURE.md).
+[Esiti dei gate e hash](ALPHA20_26_VALIDATION.json) · [log](alpha20-26-validation.log) · [Uso e limiti](../docs/storico/ALPHA20_26_HOTKEY_CAPTURE.md).

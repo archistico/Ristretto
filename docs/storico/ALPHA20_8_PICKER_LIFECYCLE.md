@@ -26,7 +26,7 @@
 - assenza di target con generazione nuova e successiva riacquisizione;
 - invio parziale senza retry, errori della cattura senza target residuo.
 
-Il simulatore **non** apre finestre reali e non invia tasti. I casi con clipboard reale, focus Windows reale, Enter, DPI e testo realmente apparso nel destinatario restano nella [matrice R2 Windows](R2_PICKER_WINDOWS_ACCEPTANCE.md) come `NOT_RUN`.
+Il simulatore **non** apre finestre reali e non invia tasti. I casi con clipboard reale, focus Windows reale, Enter, DPI e testo realmente apparso nel destinatario restano nella [matrice R2 Windows](../R2_PICKER_WINDOWS_ACCEPTANCE.md) come `NOT_RUN`.
 
 ## Gate disponibili
 

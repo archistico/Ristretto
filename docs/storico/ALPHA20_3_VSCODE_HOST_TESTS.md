@@ -54,6 +54,6 @@ Questo gate è esplicito e separato da `validate.cmd`; non avviare applicazioni 
 
 L'utente ha segnalato una finestra di errore `Code.exe`, eccezione `0x80000003`, durante queste prove. Il codice corrisponde a `STATUS_BREAKPOINT` secondo la [tabella Microsoft](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55). È compatibile con una terminazione fatale del processo in quel periodo; senza dump o stack del processo non si può attribuirlo con certezza a uno specifico tentativo o modulo. L'indirizzo riportato da Windows non identifica da solo la causa. La rimozione delle opzioni non è una correzione del crash verificata sul desktop.
 
-[Riepilogo ed esito del runner](../reports/VSCODE_HOST_VALIDATION.json). Gli esiti .NET e Win32 della [baseline precedente](ALPHA20_3_VALIDATION.md) restano validi per quei sorgenti, che non sono stati modificati da questo incremento. Non sono stati rieseguiti i test .NET/nativi per l'aggiunta di questa suite JavaScript.
+[Riepilogo ed esito del runner](../../reports/VSCODE_HOST_VALIDATION.json). Gli esiti .NET e Win32 della [baseline precedente](ALPHA20_3_VALIDATION.md) restano validi per quei sorgenti, che non sono stati modificati da questo incremento. Non sono stati rieseguiti i test .NET/nativi per l'aggiunta di questa suite JavaScript.
 
 **Prossimo passo:** ripetere il gate da una sessione desktop in cui VS Code avvia normalmente il renderer; completare separatamente la [prova Inserisci del picker](ALPHA20_3_PICKER_INSERT.md).

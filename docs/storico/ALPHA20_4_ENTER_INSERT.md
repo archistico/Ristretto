@@ -30,4 +30,4 @@ Build di solution/quattro strumenti e 558 xUnit ripetuti con esito positivo da u
 
 I test invocano il ViewModel con callback sintetici; non avviano Avalonia, non modificano appunti reali e non inviano input. Routing dei tasti, ripristino del focus e chiusura effettiva sul desktop devono ancora essere provati. Nessun nuovo avvio di VS Code o altro programma grafico effettuato.
 
-[Riepilogo JSON](../reports/ENTER_INSERT_VALIDATION.json) · [log build/test](../reports/enter-insert-validation.log) · [limiti dell'inserimento Windows](ALPHA20_3_PICKER_INSERT.md).
+[Riepilogo JSON](../../reports/ENTER_INSERT_VALIDATION.json) · [log build/test](../../reports/enter-insert-validation.log) · [limiti dell'inserimento Windows](ALPHA20_3_PICKER_INSERT.md).

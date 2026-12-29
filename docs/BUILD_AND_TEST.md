@@ -25,7 +25,7 @@ Il risultato è `GATE <NOME>: PASS` oppure `FAIL`. Ogni passo registra anche `NO
 
 **Nessuno di questi nomi certifica automaticamente** il picker e la form sul desktop, l'incolla in un editor esterno, il vero host VS Code o la provenienza dell'input WinEvent. Sono prove separate, con un rapporto proprio.
 
-Per soli documenti usare SOURCE e controllare le immagini/link modificati. Per codice applicativo eseguire i gate pertinenti e ripetere la validazione del pacchetto da cartella nuova. I gate non eseguono un audit vulnerabilità online completo: va registrato separatamente.
+Per soli documenti usare SOURCE e controllare le immagini/link modificati. Per codice applicativo eseguire i gate pertinenti e ripetere la validazione del pacchetto da cartella nuova. I gate non eseguono un audit vulnerabilità online: ripeterlo a ogni consegna con `dotnet list Ristretto.sln package --vulnerable --include-transitive` e sui progetti in `tools`, fuori dalla solution.
 
 Linux/macOS dispongono degli avviatori `validate-source.sh`, `validate.sh` e `validate-gate.sh`; la disponibilità degli script non attesta una qualificazione runtime di quei sistemi.
 
@@ -37,7 +37,7 @@ dotnet test tests/TextExpander.Tests/TextExpander.Tests.csproj -c Release --filt
 dotnet test tests/TextExpander.Tests/TextExpander.Tests.csproj -c Release --filter FullyQualifiedName~HotkeyCaptureWindowTests
 ~~~
 
-Il secondo filtro apre i controlli reali su backend Avalonia headless: 31 casi, risorse del prodotto e database sintetico, senza finestre del sistema operativo, registrazioni native o profilo personale. Sono inclusi anche in CORE/CI. La dipendenza solo test `Avalonia.Headless.XUnit` deve restare alla stessa patch di Avalonia, attualmente 11.3.22. [Copertura e limiti](ALPHA20_27_CAPTURE_INTEGRATION.md).
+Il secondo filtro apre i controlli reali su backend Avalonia headless: 31 casi, risorse del prodotto e database sintetico, senza finestre del sistema operativo, registrazioni native o profilo personale. Sono inclusi anche in CORE/CI. La dipendenza solo test `Avalonia.Headless.XUnit` deve restare alla stessa patch di Avalonia, attualmente 11.3.22. [Copertura e limiti](storico/ALPHA20_27_CAPTURE_INTEGRATION.md).
 
 Per avviare una libreria isolata, senza usare quella personale:
 
@@ -55,7 +55,7 @@ Per provare soltanto i worker di registrazione e le collisioni fra processi, sen
 .\scripts\validate-snippet-hotkeys.cmd
 ~~~
 
-Registra temporaneamente tre combinazioni disponibili fra Ctrl+Alt+Shift+F6…F11, produce un JSON nuovo per caso e rilascia le assegnazioni. Nessun uso di appunti o profili personali. La prova è inclusa anche in FULL/validate-native; CORE e CI non la eseguono. [Perimetro, prerequisiti ed esiti](ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md).
+Registra temporaneamente tre combinazioni disponibili fra Ctrl+Alt+Shift+F6…F11, produce un JSON nuovo per caso e rilascia le assegnazioni. Nessun uso di appunti o profili personali. La prova è inclusa anche in FULL/validate-native; CORE e CI non la eseguono. [Perimetro, prerequisiti ed esiti](storico/ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md).
 
 Usare la [matrice di qualificazione Windows](WINDOWS_QUALIFICATION_PLAN.md). Prima sequenza:
 
@@ -100,13 +100,13 @@ Scegliere **un comando per volta**, seguendone i tempi di preparazione e osserva
 
 Gli esiti sono osservazioni o trigger potenziali: paste, IME e modifiche programmatiche possono produrre lo stesso testo. Nessuno dei comandi autorizza la sostituzione. Notepad moderno, RichEdit e altri editor possono non appartenere al tipo di controllo supportato.
 
-[Snapshot esterni](ALPHA20_21_EXTERNAL_EDIT_OBSERVATION.md) · [WinEvent](ALPHA20_23_LIVE_EDIT_OBSERVER.md) · [anteprima](ALPHA20_24_TRIGGER_PREVIEW.md).
+[Snapshot esterni](storico/ALPHA20_21_EXTERNAL_EDIT_OBSERVATION.md) · [WinEvent](storico/ALPHA20_23_LIVE_EDIT_OBSERVER.md) · [anteprima](storico/ALPHA20_24_TRIGGER_PREVIEW.md).
 
 ## 6. VS Code e anteprime grafiche
 
-Il ramo host VS Code è sospeso. Prima di riprenderlo diagnosticare l'avvio normale; il precedente crash `0x80000003` non ha una causa confermata. Il runner supporta `-PrepareOnly` per preparare senza avviare l'editor; le istruzioni sono in [host VS Code](ALPHA20_3_VSCODE_HOST_TESTS.md).
+Il ramo host VS Code è sospeso. Prima di riprenderlo diagnosticare l'avvio normale; il precedente crash `0x80000003` non ha una causa confermata. Il runner supporta `-PrepareOnly` per preparare senza avviare l'editor; le istruzioni sono in [host VS Code](storico/ALPHA20_3_VSCODE_HOST_TESTS.md).
 
-Il tool UiReview è compilato dai gate, ma non avviato automaticamente. Le modalità storiche aprono finestre proprie; le immagini main/picker incluse restano render della Alpha 7. Un render non sostituisce tastiera, focus, DPI e registrazioni reali. [Anteprime](../design/README.md) · [accettazione visuale](GUI_VISUAL_ACCEPTANCE.md).
+Il tool UiReview è compilato dai gate, ma non avviato automaticamente. La modalità completa apre brevemente finestre proprie. Un render non sostituisce tastiera, focus, DPI e registrazioni reali. [Anteprime](../design/README.md) · [accettazione visuale](GUI_VISUAL_ACCEPTANCE.md).
 
 La modalità nuova `--hotkey-only` rende soltanto la form hotkey **offscreen**, con Skia e backend Headless, senza finestre native o lifetime desktop. Genera 80 PNG e misure su una cartella nuova:
 
@@ -114,7 +114,7 @@ La modalità nuova `--hotkey-only` rende soltanto la form hotkey **offscreen**, 
 dotnet run -c Release --project tools/Ristretto.UiReview -- --output .local-cache/hotkey-review-nuova --hotkey-only
 ~~~
 
-Due render della form 20.29 sono inclusi in `design/hotkey-capture-20-29`; main/picker restano immagini storiche. [Metriche e perimetro](ALPHA20_29_HOTKEY_STYLE.md).
+Le immagini incluse e la loro versione sono descritte in [Anteprime](../design/README.md).
 
 ## 7. Pacchetto e cartella nuova
 

@@ -4,15 +4,15 @@
 
 Questa è la matrice da eseguire, non un rapporto di prove già effettuate. Il richiamo base in Blocco note della 20.25 è confermato dall'utente; non viene trasferito automaticamente ai casi sotto. Tutti i nuovi casi iniziano come `NOT_RUN`.
 
-Con la 20.30 l'utente ha creato uno snippet e inserito il testo in **Notepad++** tramite hotkey. Mancano versioni, combinazione e testo usato: è una conferma del flusso base, non un PASS delle singole righe.
+Con la 20.30 l'utente ha creato uno snippet e inserito il testo in **Notepad++** tramite hotkey. Mancano versioni, combinazione e testo usato: è una conferma del flusso base, non un PASS delle singole righe. Per la 20.32 ha confermato il funzionamento generale, senza dettagli sui passaggi.
 
-Dopo la 20.27 l'utente ha nuovamente confermato «tramite hotkey funziona», senza i dettagli necessari per attribuire PASS alle righe. La [prova nativa 20.28](ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md) supera 21 casi su worker/coordinatore, con collisioni fra processi, rilascio e riacquisizione: copre parti dei prerequisiti di CAP-12 e REG-02/03/04/05. Non apre Desktop.App né prova gli interi passi UI della matrice; questi rimangono `NOT_RUN`.
+Dopo la 20.27 l'utente ha nuovamente confermato «tramite hotkey funziona», senza i dettagli necessari per attribuire PASS alle righe. La [prova nativa 20.28](storico/ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md) supera 21 casi su worker/coordinatore, con collisioni fra processi, rilascio e riacquisizione: copre parti dei prerequisiti di CAP-12 e REG-02/03/04/05. Non apre Desktop.App né prova gli interi passi UI della matrice; questi rimangono `NOT_RUN`.
 
-La [suite headless 20.27](ALPHA20_27_CAPTURE_INTEGRATION.md) copre parti di CAP-01/02/05/06/07/10/11 e UI-02, inclusi bozza/SQLite e Tab/Shift+Tab. Usa eventi sintetici e pausa/ripristino simulati: non cambia lo stato dei casi desktop sotto. Provare esplicitamente la combinazione acquisita seguita da Shift+Tab/Invio e la disposizione francese/tedesca, corretti in questa versione.
+La [suite headless 20.27](storico/ALPHA20_27_CAPTURE_INTEGRATION.md) copre parti di CAP-01/02/05/06/07/10/11 e UI-02, inclusi bozza/SQLite e Tab/Shift+Tab. Usa eventi sintetici e pausa/ripristino simulati: non cambia lo stato dei casi desktop sotto. Provare esplicitamente la combinazione acquisita seguita da Shift+Tab/Invio e la disposizione francese/tedesca, corretti in questa versione.
 
 ## Preparazione
 
-La [form 20.29](ALPHA20_29_HOTKEY_STYLE.md) usa ora lo stile compact; 80 render offscreen verificano azioni e disposizione. Ripetere UI-02/UI-03 sul desktop per font, DPI e focus reali; il rendering non cambia gli stati manuali sotto.
+La [form 20.29](storico/ALPHA20_29_HOTKEY_STYLE.md) usa ora lo stile compact; 80 render offscreen verificano azioni e disposizione. Ripetere UI-02/UI-03 sul desktop per font, DPI e focus reali; il rendering non cambia gli stati manuali sotto.
 
 Annotare versione/hash di Ristretto, versione/build Windows, versione editor, layout tastiera, lingua, tema, DPI e data. Usare una cartella dati nuova e un documento di prova vuoto, con testo sintetico.
 

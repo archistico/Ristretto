@@ -4,7 +4,7 @@
 
 ## Risultato e perimetro
 
-Nel progetto è inclusa una **estensione locale per Visual Studio Code** in [`tools/ristretto-vscode-extension`](../tools/ristretto-vscode-extension/README.md), creata usando l'API ufficiale `vscode.commands.registerCommand` e `TextEditor.edit`. Non richiede npm install, database, rete o toolchain TypeScript per essere avviata. I sorgenti e i test usano JavaScript + Node (test runner integrato).
+Nel progetto è inclusa una **estensione locale per Visual Studio Code** in [`tools/ristretto-vscode-extension`](../../tools/ristretto-vscode-extension/README.md), creata usando l'API ufficiale `vscode.commands.registerCommand` e `TextEditor.edit`. Non richiede npm install, database, rete o toolchain TypeScript per essere avviata. I sorgenti e i test usano JavaScript + Node (test runner integrato).
 
 L'estensione esegue un'**espansione manuale ed esplicitamente autorizzata dentro un vero editor**: cerca il trigger davanti a un cursore singolo, lo sostituisce con il testo dello snippet tramite un unico `TextEditor.edit`, preservando un eventuale delimitatore già inserito. Il documento e il range sono controllati prima della richiesta; l'esito è controllato dopo, con esito *incerto* se la revisione cambia in modo inatteso. Il comando può fallire su editor readonly e non tenta retry/rollback automatici. È un vero percorso tramite API di terze parti, ma **non** è un'espansione automatica quando si digita. Non interpreta eventi `onDidChangeTextDocument` come evidenza certa di digitazione umana.
 

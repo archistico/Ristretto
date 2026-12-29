@@ -2,23 +2,19 @@
 
 ## Screenshot
 
-Anteprime della **GUI Preview 9, Alpha 7**, precedenti a Inserisci, alle hotkey per snippet e al pulsante Registra….
-
 **Libreria degli snippet**
 
-![Libreria Ristretto, anteprima Preview 9 in italiano](design/current/main-light-it.png)
+![Libreria di Ristretto, tema chiaro](design/current/main-light-it.png)
 
 **Picker di ricerca**
 
-![Picker Ristretto, anteprima Preview 9 in italiano](design/current/picker-light-it.png)
+![Picker di Ristretto, tema chiaro](design/current/picker-light-it.png)
 
-La scritta «Invio: copia» nell'immagine è storica: oggi Invio inserisce il risultato selezionato. [Altre anteprime e provenienza delle immagini](design/README.md).
+**Registrazione di una hotkey**
 
-**Registrazione hotkey — Alpha 20.29**
+![Form Registra hotkey, tema chiaro](design/hotkey-capture-20-29/light-it.png)
 
-![Form hotkey con lo stile compatto della libreria](design/hotkey-capture-20-29/light-it.png)
-
-Render aggiornato dei controlli reali, prodotto fuori schermo con Avalonia/Skia. [Tema scuro, metriche e limiti](docs/ALPHA20_29_HOTKEY_STYLE.md).
+Immagini generate dall'interfaccia della Alpha 20.32 con dati di esempio. [Tema scuro, altre lingue e provenienza](design/README.md).
 
 ## Cos'è Ristretto
 
@@ -34,7 +30,7 @@ Gli snippet sono organizzati in gruppi e salvati localmente. Su Windows puoi ins
 
 ### 1. Crea uno snippet
 
-Crea un gruppo, premi **Nuovo snippet**, compila nome, trigger e testo, poi premi **Salva**. Il trigger identifica lo snippet e consente di cercarlo; al momento digitarlo in un'altra applicazione non produce un'espansione automatica.
+Crea un gruppo con **+**, premi **Nuovo snippet**, compila nome, trigger e testo, poi premi **Salva snippet**. Se hai già iniziato a scrivere puoi creare o scegliere il gruppo dopo: il testo resta e lo snippet passa a quel gruppo. Il trigger identifica lo snippet e consente di cercarlo; al momento digitarlo in un'altra applicazione non produce un'espansione automatica.
 
 ### 2. Richiamalo con una hotkey
 
@@ -50,7 +46,7 @@ Aprilo con **Ctrl+Shift+Space**, cerca uno snippet e usa le frecce per seleziona
 
 Per inserire in un'altra applicazione, richiamalo mentre il cursore è già nel campo di destinazione. La combinazione del picker si cambia nelle impostazioni.
 
-L'inserimento usa gli appunti, che rimangono contenenti lo snippet. Il richiamo di base in **Blocco note Windows e Notepad++ è stato confermato dall'utente**; altri editor e i casi avanzati sono ancora da qualificare. L'acquisizione tramite la nuova form Registra… deve ancora essere provata sul desktop. [Funzioni disponibili e verifiche](docs/CURRENT_STATE.md).
+L'inserimento usa gli appunti, che al termine contengono lo snippet. Il richiamo di base è stato confermato in **Blocco note** e **Notepad++** su Windows; altri editor sono ancora da verificare. [Funzioni disponibili e limiti](docs/CURRENT_STATE.md).
 
 ## Installazione
 
@@ -108,9 +104,7 @@ dotnet run --project src/TextExpander.Desktop/TextExpander.Desktop.csproj -c Rel
 
 ## Stato e prossimi passi
 
-La Alpha 20.32 conserva il nuovo snippet che stai scrivendo quando crei o scegli un altro gruppo e applica subito lingua, tema e hotkey del picker dopo il ripristino di un backup. La 20.30 rende sicura la registrazione delle hotkey mentre la libreria si sta aggiornando, segnala subito le combinazioni già assegnate e corregge una vulnerabilità nella lettura dei file YAML. Superati **883 xUnit, 32 Node e gate CI**, anche da ZIP nuovo, e 21 casi nativi Windows. [Risultati e perimetro delle verifiche](reports/ALPHA20_32_CHECKS.md).
-
-I prossimi passi sono verificare sul desktop la form Registra…, completare i controlli di affidabilità del flusso manuale e qualificare la provenienza dell'input prima della prima espansione automatica.
+Libreria, picker, hotkey, import/export e backup sono utilizzabili. Prima della prima espansione automatica vanno completati i controlli sul desktop, il recupero dei dati dopo errori e lo studio sulla provenienza dell'input.
 
 - [Roadmap dettagliata](docs/ROADMAP.md)
 - [Stato corrente](docs/CURRENT_STATE.md)

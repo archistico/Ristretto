@@ -38,4 +38,4 @@ scripts\validate.cmd
 scripts\validate-native.cmd
 ```
 
-Registrare warning/errori, totale xUnit, risultato test export .NET → Node e test nativi; provare manualmente hotkey picker da tray e comando VS Code. In caso di errori **non** proseguire F3 come se la baseline fosse stata verificata: correggere prima le regressioni. La [roadmap](ROADMAP.md) riporta i criteri di completamento.
+Registrare warning/errori, totale xUnit, risultato test export .NET → Node e test nativi; provare manualmente hotkey picker da tray e comando VS Code. In caso di errori **non** proseguire F3 come se la baseline fosse stata verificata: correggere prima le regressioni. La [roadmap](../ROADMAP.md) riporta i criteri di completamento.

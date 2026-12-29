@@ -24,7 +24,7 @@ La privacy è intenzionale: si contano soltanto le variazioni. Non esiste log di
 
 ## 4. Verifiche eseguite e aperte
 
-I risultati esatti della versione corrente sono nel [rapporto di validazione](../reports/ALPHA20_19_VALIDATION_STATUS.json). I controlli statici e i test disponibili nel laboratorio Linux vengono eseguiti al confezionamento. **Compilazione .NET, nuovi xUnit e osservazione WinEvent reale su Windows restano NOT_RUN** finché non eseguiti.
+I risultati esatti della versione corrente sono nel [rapporto di validazione](../../reports/ALPHA20_19_VALIDATION_STATUS.json). I controlli statici e i test disponibili nel laboratorio Linux vengono eseguiti al confezionamento. **Compilazione .NET, nuovi xUnit e osservazione WinEvent reale su Windows restano NOT_RUN** finché non eseguiti.
 
 **Evidenza storica separata:** l'utente ha confermato build/test e inserimento con Invio per Alpha 20.15; Alpha 20.18 ha prodotto `PASS` sul documento sintetico Unicode salvato in Blocco note con inserimento manuale dal picker. Queste verifiche non certificano la build di questa Alpha né l'espansione automatica.
 

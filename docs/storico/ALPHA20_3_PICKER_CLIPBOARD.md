@@ -30,7 +30,7 @@ Solution e quattro strumenti compilati in Release con restore locale NuGet. Audi
 
 Build di solution/quattro strumenti e 550 xUnit ripetuti con esito positivo da una nuova estrazione dello ZIP priva di `bin`/`obj`, dopo la verifica del manifest SHA-256. Sorgenti, XAML, risorse e guard compilati/verificati corrispondono alla consegna.
 
-[Riepilogo JSON](../reports/PICKER_CLIPBOARD_VALIDATION.json) · [log build/test](../reports/picker-clipboard-validation.log) · [caricamento picker precedente](ALPHA20_3_PICKER_LOADING.md).
+[Riepilogo JSON](../../reports/PICKER_CLIPBOARD_VALIDATION.json) · [log build/test](../../reports/picker-clipboard-validation.log) · [caricamento picker precedente](ALPHA20_3_PICKER_LOADING.md).
 
 ## Prove desktop ancora aperte
 

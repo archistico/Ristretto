@@ -85,11 +85,11 @@ posseduto e la prova Notepad su file sintetico.
 
 ## Alpha 20.17 — stato sessione Notepad e passaggio interattivo
 
-La sequenza `prepare` → `seed` → `verify` **senza usare il picker nel documento sintetico e salvarlo** produce correttamente `NOT_RUN`. Prima della prova usare `status --session TOKEN` e `launch --session TOKEN` per confermare l’isolamento della libreria. Il test `PASS` resta subordinato a un salvataggio manuale della fixture. [Guida](ALPHA20_17_NOTEPAD_GUIDED_SESSION.md).
+La sequenza `prepare` → `seed` → `verify` **senza usare il picker nel documento sintetico e salvarlo** produce correttamente `NOT_RUN`. Prima della prova usare `status --session TOKEN` e `launch --session TOKEN` per confermare l’isolamento della libreria. Il test `PASS` resta subordinato a un salvataggio manuale della fixture. [Guida](storico/ALPHA20_17_NOTEPAD_GUIDED_SESSION.md).
 
 ## Alpha 20.18 — diagnostica in italiano della prova Notepad
 
-La prova usa soltanto il file sintetico salvato: `verify` non invia tasti e `PASS` non prova la provenienza dell'azione. `prepare --open` conserva il token anche se Blocco note non si avvia; `status` non scrive ricevute. [Guida passo per passo](ALPHA20_18_NOTEPAD_DIAGNOSTICS.md).
+La prova usa soltanto il file sintetico salvato: `verify` non invia tasti e `PASS` non prova la provenienza dell'azione. `prepare --open` conserva il token anche se Blocco note non si avvia; `status` non scrive ricevute. [Guida passo per passo](storico/ALPHA20_18_NOTEPAD_DIAGNOSTICS.md).
 
 | Caso | Prova | Accettazione |
 | --- | --- | --- |

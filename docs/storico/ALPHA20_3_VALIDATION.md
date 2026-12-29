@@ -30,7 +30,7 @@ Verificata anche una nuova estrazione dello ZIP, inizialmente priva di `bin`/`ob
 
 `validate.cmd` completa build e xUnit ma in questa sessione non rileva Python/Node con `where`; i relativi controlli e il contratto incrociato sono stati eseguiti separatamente con gli interpreti disponibili. Rimane un warning preesistente `xUnit2000` in `WindowsExternalAdapterCapabilityTests` (ordine expected/actual), senza errori di compilazione.
 
-Evidenze: [riepilogo JSON](../reports/WINDOWS_ALPHA20_3_VALIDATION.json), [risultati xUnit TRX](../reports/windows-alpha20-3-tests.trx), [log build](../reports/windows-alpha20-3-build.log), [log nativo](../reports/windows-alpha20-3-native.log).
+Evidenze: [riepilogo JSON](../../reports/WINDOWS_ALPHA20_3_VALIDATION.json), [risultati xUnit TRX](../../reports/windows-alpha20-3-tests.trx), [log build](../../reports/windows-alpha20-3-build.log), [log nativo](../../reports/windows-alpha20-3-native.log).
 
 ## Prove ancora da eseguire
 

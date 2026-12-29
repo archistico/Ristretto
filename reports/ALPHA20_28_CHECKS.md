@@ -24,4 +24,4 @@ Il pacchetto completo contiene **511 file**, incluso il manifest. Rapporti e doc
 
 Restore da cache/feed NuGet locale già disponibile; audit vulnerabilità online non eseguito. Pipeline C#/.NET 10; Node soltanto per i controlli VS Code del gate CI.
 
-[Rapporto strutturato](ALPHA20_28_VALIDATION.json) · [ricevute native](alpha20-28-native-hotkeys.json) · [log](alpha20-28-validation.log) · [comandi e limiti](../docs/ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md).
+[Rapporto strutturato](ALPHA20_28_VALIDATION.json) · [ricevute native](alpha20-28-native-hotkeys.json) · [log](alpha20-28-validation.log) · [comandi e limiti](../docs/storico/ALPHA20_28_NATIVE_HOTKEY_REGISTRATIONS.md).

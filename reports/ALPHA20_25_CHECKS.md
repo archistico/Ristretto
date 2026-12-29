@@ -8,4 +8,4 @@ Due errori CS0246 della 20.24 riprodotti; import del namespace corretto e baseli
 
 I test usano dati sintetici e API native simulate. Registrazione delle nuove hotkey, clipboard e incolla effettivo sul desktop, GUI, osservatore WinEvent e vero host VS Code restano da provare.
 
-Gli esiti dei gate, il metodo di restore e gli hash sono nel [rapporto JSON](ALPHA20_25_VALIDATION.json). [Log](alpha20-25-validation.log) · [Uso e limiti](../docs/ALPHA20_25_SNIPPET_HOTKEYS.md).
+Gli esiti dei gate, il metodo di restore e gli hash sono nel [rapporto JSON](ALPHA20_25_VALIDATION.json). [Log](alpha20-25-validation.log) · [Uso e limiti](../docs/storico/ALPHA20_25_SNIPPET_HOTKEYS.md).

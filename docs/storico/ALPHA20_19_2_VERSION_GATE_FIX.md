@@ -27,7 +27,7 @@ La condizione dello script PowerShell usava una espressione regolare che richied
 
 Risultati della preparazione della hotfix in ambiente Linux: **68/68 test Python PASS**, **32/32 test Node PASS**, audit e verifiche statiche PASS. Sono risultati dei test del gate e degli strumenti, non una prova della compilazione del programma.
 
-Non sono stati eseguiti qui PowerShell, .NET 10, xUnit o test Windows nativi. L'utente aveva già confermato i 64 test Python superati nella precedente Alpha 20.19.1. [Report strutturato](../reports/ALPHA20_19_2_VALIDATION_STATUS.json).
+Non sono stati eseguiti qui PowerShell, .NET 10, xUnit o test Windows nativi. L'utente aveva già confermato i 64 test Python superati nella precedente Alpha 20.19.1. [Report strutturato](../../reports/ALPHA20_19_2_VALIDATION_STATUS.json).
 
 ## Come confermare su Windows
 

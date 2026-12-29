@@ -28,7 +28,7 @@
 
 Estrarre lo ZIP completo in una cartella **nuova**, mai sopra dati reali. In sessione Windows eseguire `scripts\validate.cmd`, `scripts\validate-picker.cmd` e, per la prova interattiva col profilo sintetico, `scripts\validate-picker-desktop.cmd`.
 
-Aggiunti alla [matrice R2](R2_PICKER_WINDOWS_ACCEPTANCE.md) i casi di rifiuto con clipboard diversa da quella attesa, child-window terminata o con PID diverso e cambio del destinatario mentre la scrittura è sospesa. **Questi casi non risultano passati sul desktop**.
+Aggiunti alla [matrice R2](../R2_PICKER_WINDOWS_ACCEPTANCE.md) i casi di rifiuto con clipboard diversa da quella attesa, child-window terminata o con PID diverso e cambio del destinatario mentre la scrittura è sospesa. **Questi casi non risultano passati sul desktop**.
 
 ## Passaggio successivo
 

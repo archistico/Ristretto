@@ -42,4 +42,4 @@ Le snapshot sono temporanee; né `ToString()` dell'evidenza né i log della demo
 3. Demo con digitazione realmente umana, `--replacement-demo --report <file-nuovo.json>`: almeno un risultato `VerifiedComplete`; provare anche perdita focus e riattivazione. Un report con stato PASS attesta il risultato osservato **nel solo controllo proprio**, non la provenienza fisica dei tasti.
 4. Solo in milestone successiva: adapter per una specifica applicazione esterna + classificazione del campo, provenienza committata, revisione/caret e ricevuta verificabile. Fino ad allora picker/copia manuale.
 
-[Comandi](BUILD_AND_TEST.md) · [Roadmap](FUNCTIONAL_ROADMAP.md) · [Verifiche manuali](ALPHA8_MANUAL_TEST_MATRIX.md).
+[Comandi](BUILD_AND_TEST.md) · [Roadmap](FUNCTIONAL_ROADMAP.md) · [Verifiche manuali](storico/ALPHA8_MANUAL_TEST_MATRIX.md).

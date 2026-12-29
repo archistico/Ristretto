@@ -36,4 +36,4 @@ Rapporto locale: `.local-cache/gates/ci.json`. Il gate `source` rimane utile sen
 
 ## R2 — Preparazione delle prove desktop
 
-Il prossimo passo pratico è [R2.01, matrice di verifica del picker](R2_PICKER_WINDOWS_ACCEPTANCE.md). I test devono usare un profilo `--data-dir` temporaneo, snippet sintetici e un editor di prova non contenente documenti personali. Segnalare separatamente `PASS`, `FAIL` e `NOT_RUN`. **Non** cercare di automatizzare l'invio a una finestra non qualificata in CI.
+Il prossimo passo pratico è [R2.01, matrice di verifica del picker](../R2_PICKER_WINDOWS_ACCEPTANCE.md). I test devono usare un profilo `--data-dir` temporaneo, snippet sintetici e un editor di prova non contenente documenti personali. Segnalare separatamente `PASS`, `FAIL` e `NOT_RUN`. **Non** cercare di automatizzare l'invio a una finestra non qualificata in CI.

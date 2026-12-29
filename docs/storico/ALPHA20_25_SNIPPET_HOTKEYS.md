@@ -42,4 +42,4 @@ Questa è un'azione manuale esplicita. Non riconosce automaticamente `;firma` du
 
 Le prove di registrazione e inserimento usano API simulate; quelle SQLite usano cartelle e librerie sintetiche. Nessuna finestra, hotkey globale reale, clipboard reale, digitazione o editor esterno è stato usato per questi test. La qualificazione desktop delle nuove hotkey e delle modifiche 20.22 rimane aperta. Il report distingue i gate eseguiti da quelli `NOT_RUN`.
 
-[Rapporto](../reports/ALPHA20_25_CHECKS.md) · [JSON](../reports/ALPHA20_25_VALIDATION.json) · [Roadmap](ROADMAP.md).
+[Rapporto](../../reports/ALPHA20_25_CHECKS.md) · [JSON](../../reports/ALPHA20_25_VALIDATION.json) · [Roadmap](../ROADMAP.md).

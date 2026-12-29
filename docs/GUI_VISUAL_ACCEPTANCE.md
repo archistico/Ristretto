@@ -1,18 +1,17 @@
-# Accettazione visuale — GUI Preview 9
+# Accettazione visuale
 
-Riferimenti: [guida GUI](GUI.md), [design system](DESIGN_SYSTEM.md), [32 render storici della Alpha 7](../design/current/review.json). Gli audit di preview sono consolidati qui; una build o un render non promuovono una prova manuale a PASS.
-
-**Baseline attuale 20.29:** form Registra… armonizzata allo stile compact di libreria e picker, con 80 render offscreen Skia di lingue/temi/larghezze/stati e due anteprime aggiornate incluse. Routing dei controlli e disposizione delle azioni restano coperti dalla suite headless. Il richiamo base in Blocco note è confermato dall'utente; DPI e tastiera del desktop restano aperti. [Anteprime e perimetro](ALPHA20_29_HOTKEY_STYLE.md) · [matrice Windows](WINDOWS_QUALIFICATION_PLAN.md).
+Riferimenti: [guida GUI](GUI.md), [design system](DESIGN_SYSTEM.md), [render della 20.32](../design/current/review.json). Una build o un render non promuovono una prova manuale a PASS. Le prove desktop delle hotkey sono nella [matrice Windows](WINDOWS_QUALIFICATION_PLAN.md).
 
 ## Evidenze disponibili
 
 | Verifica | Esito | Scope |
 |---|---|---|
 | Render main/picker, cinque lingue, due temi | PASS | Client Avalonia a 96 DPI, dati sintetici |
-| Minimi IT/DE, picker vuoto, tavole controlli | PASS | Inclusi nei 32 render |
+| Picker vuoto, tavole controlli | PASS | Inclusi nei 32 render |
+| Libreria alla dimensione minima IT/DE | **FAIL** | Etichette dell'editor sovrapposte ai campi; [problema noto](CURRENT_STATE.md#problemi-noti) |
 | Limiti dei pulsanti applicativi visibili | PASS | Controllo geometrico del tool |
 | Contrasti token | PASS | 72 coppie; minimo testuale 4,664:1; non certificazione WCAG dell'app |
-| Build e regressione alpha.7 | PASS | 180 xUnit; [rapporti](../reports/README.md) |
+| Build e regressione 20.32 | PASS | 883 xUnit; [rapporto](../reports/ALPHA20_32_CHECKS.md) |
 
 ## Checklist manuale ancora aperta
 

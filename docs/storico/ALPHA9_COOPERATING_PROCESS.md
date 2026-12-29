@@ -51,4 +51,4 @@ Lo stdout del processo figlio trasporta READY e, a chiusura, un RESULT formato d
 
 Per un primo **vero editor esterno** servono un adapter specifico per quel destinatario, una sorgente affidabile dei caratteri committati, capacità di leggere/rilevare il range, revisioni e caret e un'operazione di sostituzione condizionale con verifica. Solo dopo queste prove, ulteriori test Windows reali e attivazione esplicita si potrà collegare F3 al prodotto. In caso di assenza di capacità rimane il picker con copia manuale.
 
-[Roadmap](FUNCTIONAL_ROADMAP.md) · [Stato](CURRENT_STATE.md) · [Build e prove](BUILD_AND_TEST.md).
+[Roadmap](../FUNCTIONAL_ROADMAP.md) · [Stato](../CURRENT_STATE.md) · [Build e prove](../BUILD_AND_TEST.md).

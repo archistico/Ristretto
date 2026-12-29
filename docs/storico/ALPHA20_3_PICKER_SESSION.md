@@ -27,7 +27,7 @@ Ripetuti build di solution/quattro tool e 484 xUnit da una nuova estrazione dell
 
 Gli adapter dei test del picker sono simulati: nessun `SendInput`, nessun appunto reale e nessuna finestra esterna modificata. **Non sono stati avviati VS Code, Ristretto o laboratori grafici per queste prove.** I 31 scenari nativi e i 32 test Node del consolidamento precedente restano evidenze precedenti; non sono stati rieseguiti per questo incremento.
 
-[Riepilogo JSON](../reports/PICKER_INSERT_SESSION_VALIDATION.json) · [log build e test](../reports/picker-insert-session-validation.log) · [baseline precedente](ALPHA20_3_VALIDATION.md).
+[Riepilogo JSON](../../reports/PICKER_INSERT_SESSION_VALIDATION.json) · [log build e test](../../reports/picker-insert-session-validation.log) · [baseline precedente](ALPHA20_3_VALIDATION.md).
 
 ## Prove manuali ancora aperte
 

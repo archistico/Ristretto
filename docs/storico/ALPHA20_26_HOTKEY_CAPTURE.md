@@ -28,4 +28,4 @@ Durante l'acquisizione Ristretto sospende le proprie hotkey globali, comprese qu
 
 Le nuove prove esercitano lo stato reale di acquisizione e il coordinatore con callback sintetici: nessun backend Avalonia, hotkey globale, appunto o input nativo viene avviato. Routing dei tasti nella nuova form, focus e sospensione/ripristino effettivi sul desktop restano da qualificare. La conferma utente su Blocco note della 20.25 è conservata separatamente e non trasferita automaticamente al nuovo dialogo.
 
-[Rapporto](../reports/ALPHA20_26_CHECKS.md) · [JSON](../reports/ALPHA20_26_VALIDATION.json) · [Roadmap](ROADMAP.md).
+[Rapporto](../../reports/ALPHA20_26_CHECKS.md) · [JSON](../../reports/ALPHA20_26_VALIDATION.json) · [Roadmap](../ROADMAP.md).
